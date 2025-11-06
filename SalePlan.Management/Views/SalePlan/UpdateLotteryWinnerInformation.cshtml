@@ -1,0 +1,105 @@
+﻿
+@{
+    ViewBag.Title = "ویرایش اطلاعیه و ردیف اطلاعیه و...";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("WinnersNationalIdExcelReport", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "updatelotinfo" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شماره طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="شماره طرح فروش ..." ng-model="lotinfo.SalePlanId" ng-change="FetchCarTypes()" name="SalePlanId" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">خودروی ثبت نامی</label>
+                                        <select class="form-control" placeholder="خودرو ..." ng-model="lotinfo.car_type" name="car_type"
+                                                ng-options="r.car_type as r.car_type +'('+r.count+')' for r in Car_Types"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="radio" name="saletype" value="1" checked ng-model="lotinfo.updateType" required />
+                                        <label class="control-label">بروزرسانی براساس اولویت و ظرفیت تخصیص داده شده</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="radio" name="saletype" value="2" ng-model="lotinfo.updateType" required />
+                                        <label class="control-label">بروزرسانی همه منتخبین براساس اولین ردیف اطلاعیه</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شماره اطلاعیه</label>
+                                        <input type="text" class="form-control" placeholder="شماره اطلاعیه ..." ng-change="GetAnncCarRow()" ng-model="lotinfo.AnncRow" name="AnncRow" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-hide="lotinfo.updateType==1">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">ردیف اطلاعیه</label>
+                                            <select class="form-control" placeholder="خودرو ..." ng-model="lotinfo.AnncCarRow" ng-change="GetCRCLRow(); GetCarTypeName();" name="car_type"
+                                                    ng-options="r.annc_car_row as r.annc_car_row +'(' +r.car_type_name+')'+'(' +r.qty+')' for r in AnncCarRows"
+                                                    ng-required="lotinfo.updateType == '2'" >
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">شماره بخشنامه</label>
+                                            <input type="text" class="form-control" placeholder="شماره بخشنامه ..." ng-model="lotinfo.CrclRow" name="CrclRow" ng-required="lotinfo.updateType == '2'" >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">کد خودرو</label>                                            
+                                            <input type="text" class="form-control" placeholder="کد خودرو ..." ng-model="lotinfo.CarRow" name="AnncCarRow" ng-required="lotinfo.updateType == '2'">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">خودروی تحویلی</label>
+                                            <input type="text" class="form-control" placeholder="خودروی تحویلی ..." ng-model="lotinfo.CarTypeDesc" name="CarRow" ng-required="lotinfo.updateType == '2'" >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <div class="text-right">
+                                    <button type="button" ng-disabled="updatelotinfo.$invalid" class="btn btn-success btn-rounded" ng-click="UpdateLotteryWinInfo()">
+                                        <i class="fas fa-trash-o"></i>
+                                        ویرایش اطلاعات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<script src="~/Scripts/AngularController/UpdatelotInfo.js"></script>

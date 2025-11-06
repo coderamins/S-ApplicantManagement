@@ -1,0 +1,222 @@
+﻿
+@{
+    ViewBag.Title = "ارسال پیامک به منتخبین";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .msgpart-input {
+        margin: 0 !important;
+        border: 0px;
+        padding: 0;
+        background: transparent;
+    }
+
+    .msgpart-row {
+        margin: 0 !important;
+        padding: 0;
+    }
+
+    .msg-box {
+        border: 1px dashed #ccc;
+        padding: 0 37px 0 0;
+        background: #fffffc;
+    }
+
+    .msgpart-input.disabled {
+        background-color: #f5f5f5;
+    }
+
+    .confirm_send_box {
+        position: fixed;
+        bottom: 0;
+        background: #ffffffcf;
+        width: 77%;
+        padding: 13px 23px 11px 8px;
+        z-index: 29;
+    }
+</style>
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "smstowinnersform" }))
+{
+<div class="row" ng-controller="saleplanController as data">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                @*<h4 class="card-title">فیلتر جستجو</h4>*@
+                <div action="#">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input type="number" class="form-control" placeholder="کد طرح فروش ..." ng-model="winsms.SalePlanId" ng-change="GetSalePlanLimitationStatus()" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="control-label">متن شروع پیامک</label>
+                                <div class="form-group">
+                                    <select class="form-control" type="text" ng-model="winsms.WellcomeMessage" ng-change="SetWellcomeMessage()" name="WellcomeMessage">
+                                        <option value="1">جناب آقای/خانم</option>
+                                        <option value="2">سرکار خانم</option>
+                                        <option value="-1">هیچکدام</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row limitation-box" ng-show="winsms.SalePlanId>0">
+                            <div class="col-md-3">
+                                <label class="control-label">کنترل خرید ایران خوردور/سایپا</label>
+                                <div class="form-group">
+                                    <span class="fas fa-check alert-success" ng-show="buyLimitationControl==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                    <span class="fas fa-warning alert-warning" ng-show="buyLimitationControl!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label">کنترل ناجی</label>
+                                <div class="form-group">
+                                    <span class="fas fa-check alert-success" ng-show="najiCheck==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb'; ">بررسی شده</span></span>
+                                    <span class="fas fa-warning alert-warning" ng-show="najiCheck!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label">بروزرسانی اطلاعیه و ردیف اطلاعیه</label>
+                                <div class="form-group">
+                                    <span class="fas fa-check alert-success" ng-show="ANNCUPDATED==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                    <span class="fas fa-warning alert-warning" ng-show="ANNCUPDATED!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">متن پیامک</label>
+                            <div class="row msg-box">
+                                <div class="col-md-6 msgpart-row">
+                                    <textarea type="text" class="form-control msgpart-input" cols="16" rows="6" ng-model="winsms.Message"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group" style="margin-right:10px;">
+                                <div class="row ">
+                                    <div class="col-md-12">
+                                        <input type="checkbox" ng-model="winsms.sendToNotDeposit" />
+                                        <label class="control-label">ارسال پیامک که به منتخبینی که واریز انجام نداده اند </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-actions">
+                        <div class="text-right">
+                            <button type="button" class="btn btn-success btn-rounded" ng-disabled="smstowinnersform.$invalid" ng-click="data.GetWinnersForSms(newPageNumber)">
+                                <i class="fas fa-check"></i> مشاهده پیش نمایش
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12" ng-show="data.winners.length >0" style="margin-top: 24px;">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">  جزئیات طرح انتخابی جهت ارسال پیامک</h4>
+                <h3 class="card-title text-warning">  لطفا نوع طرح و موعد تحویل را بررسی کنید</h3>
+                <h6 class="card-subtitle"></h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-center" scope="col">نوع خودرو</th>
+                            <th class="text-center" scope="col">موعد تحویل</th>
+                            <th class="text-center">نوع طرح</th>
+                            <th class="text-center">تعداد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-danger" dir-paginate="win in data.salePlanInfo|itemsPerPage:data.itemsPerPage" total-items="100">
+                            <td class="text-center">{{win.car_type}}</td>
+                            <td class="text-center font-21 bg-warning">{{win.deliverdate_desc}}</td>
+                            <td class="text-center font-21 bg-warning">{{win.salePlan_type}}</td>
+                            <td class="text-center">{{win.count}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">پیش نمایش ارسال پیامک</h4>
+                <h6 class="card-subtitle"></h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th colspan="3" style="background:#ead73b;">
+                                <h4>تعداد : {{data.winners[0].TotalCount}}</h4>
+                            </th>
+                            <th colspan="4" style="background:#acb5ac;">
+                                <h4 ng-hide="!winsms.sendToNotDeposit" style="color: #284611 !important;">تعداد واریز کنندگان : {{data.depositedCount}}</h4>
+                            </th>
+                        </tr>
+                    </thead>
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">کد طرح فروش</th>
+                            <th scope="col">موبایل</th>
+                            <th scope="col">متن پیامک</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr dir-paginate="win in data.winners|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.winners.length >0">
+                            <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                            <td class="text-center">{{win.saleplan_id}}</td>
+                            <td class="text-center">{{win.mobileno}}</td>
+                            <td class="text-center">{{win.Message}}</td>
+                        </tr>
+                        @*<tr>
+                            <th scope="row"></th>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center">{{data.winners[0].TotalCount}}</td>
+                        </tr>*@
+                        <tr>
+                            <td colspan="13" ng-show="winners.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td align="center" colspan="13">
+                                <dir-pagination-controls max-size="8"
+                                                         direction-links="true"
+                                                         boundary-links="true"
+                                                         on-page-change="data.GetWinnersForSms(newPageNumber)">
+                                </dir-pagination-controls>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-right confirm_send_box" ng-show="data.winners.length >0">
+            <button type="button" class="btn btn-success btn-rounded" ng-disabled="smstowinnersform.$invalid" ng-click="SendWinnerSms()">
+                <i class="fas fa-check"></i> تایید و ارسال پیامک
+            </button>
+        </div>
+    </div>
+
+</div>
+}
+<script src="~/Scripts/AngularController/WinnersSmsController.js?v=20241117"></script>

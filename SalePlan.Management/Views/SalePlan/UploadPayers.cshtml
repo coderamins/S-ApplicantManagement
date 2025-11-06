@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "بارگذاری لیست پرداخت کننده ها";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "exportdealercapExcel" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>انتخاب فایل</label>
+                                        <input type="file" name="payers_file" id="payers_file" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>شماره طرح</label>
+                                        <select class="form-control" ng-model="saleplan_id" name="saleplan_id" required>
+                                            <option value="122">122</option>
+                                            <option value="121">121</option>
+                                            <option value="120">120</option>
+                                            <option value="119">119</option>
+                                            <option value="117">117</option>
+                                            <option value="116">116</option>
+                                            <option value="115">115</option>
+                                            <option value="114">114 </option>
+                                            <option value="113">113</option>
+                                            <option value="112">112</option>
+                                            <option value="111">111</option>
+                                            <option value="110">110</option>
+                                            <option value="109">109</option>
+                                            <option value="108">108</option>
+                                            <option value="107">107</option>
+                                            <option value="106">106</option>
+                                            <option value="105">105</option>
+                                            <option value="104">104</option>
+                                            <option value="103">103</option>
+                                            <option value="102">102</option>
+                                            <option value="101">101</option>
+                                            <option value="100">100</option>
+                                        </select>
+
+                                    </div>
+                                </div>
+                                @*<div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>نوع ظرفیت</label>
+                                        <select class="form-control" ng-model="capacity_type" name="capacity_type" required>
+                                            <option value="0">ظرفیت اصلی</option>
+                                            <option value="1">ظرفیت رزرو 1</option>
+                                            <option value="2">ظرفیت رزرو 2 </option>
+                                            <option value="3">ظرفیت رزرو 3</option>
+                                            <option value="4">ظرفیت رزرو 4</option>
+                                            <option value="5">ظرفیت رزرو 5</option>
+                                            <option value="6">ظرفیت رزرو 6</option>
+                                        </select>
+                                    </div>
+                                </div>*@
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button type="button" ng-disabled="exportdealercapExcel.$invalid" class="btn btn-success btn-rounded" ng-click="UploadPayers()">
+                                    <i class="fas fa-search"></i> بارگذاری فایل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/AngularController/SalePlanController.js"></script>
+
+
+

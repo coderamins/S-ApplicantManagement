@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewBag.Title = "گزارش  برندگان در حال پرداخت";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "updateWinners" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="ApplicantManagement.SalePlanId" ng-blur="GetCarTypeDesc()" name="SalePlanId" allow-only-number maxlength="3" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع برندگان</label>
+                                        <select ng-model="ApplicantManagement.WinnerType" class="form-control" name="WinnerType" ng-change="GetCarTypeDesc();GetAnncCarRow()" required>
+                                            <option value="0">برندگان اصلی</option>
+                                            <option value="1">برندگان رزرو</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">از تاریخ</label>
+
+                                        <input type="text" class="form-control" ng-jalaali-flat-datepicker
+                                               datepicker-config="datepickerConfig" gregorian-formatted-picked-date="gfdate"
+                                               gregorian-picked-date="gdate" name="fromDate" ng-model="ApplicantManagement.PayStartDate" data-ng-pattern="datePattern" required disabled>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">تا تاریخ</label>
+                                        <input type="text" placeholder="1400/02/03" class="form-control" ng-jalaali-flat-datepicker
+                                               datepicker-config="datepickerConfig" gregorian-formatted-picked-date="gfdate"
+                                               gregorian-picked-date="gdate" name="toDate" ng-model="ApplicantManagement.PayEndDate" data-ng-pattern="datePattern" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع خودرو </label>
+                                        <br />
+                                        <select class="mdb-select colorful-select dropdown-primary md-form col-md-6" id="CarTypeDescId" ng-init="ApplicantManagement.CarTypeDesc=option.value=''" ng-model="ApplicantManagement.CarTypeDesc" ng-change="GetAnncCarRow()">
+                                            <option value="">همه گزينه ها</option>
+                                            <option ng-repeat="item in data.CarTypeDesc" [value]="item">{{item.CarTypeDesc}} </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="control-label">ردیف اطلاعیه</label>
+                                    <select class="mdb-select colorful-select dropdown-primary md-form" ng-model="ApplicantManagement.annc_car_row" multiple>
+                                        <option value="" disabled selected>امكان انتخاب همزمان چند آيتم  </option>
+                                        <option ng-repeat="item in  data.Annc_car_Row " [value]="item" checkboxes="true" required>{{item.annc_car_row}} </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="alert alert-success" role="alert">
+                              بعد از انتخاب طرح فروش و انتخاب نوع برندگان wfp=1 می شود.
+                            </div>
+
+                        </div>
+                        <hr />
+                        <div class="form-actions">
+                            <div class="col-md-5" style="text-align:center;">
+                                <button ng-disabled="updateWinners.$invalid" style="width:100%" type="button" class="btn btn-success btn-rounded" ng-click="UpdateData()">
+                                    <i class="fas fa-refresh"></i>   بروزرساني برندگان در حال پرداخت
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/AngularController/WinnerPaying.js"></script>
+

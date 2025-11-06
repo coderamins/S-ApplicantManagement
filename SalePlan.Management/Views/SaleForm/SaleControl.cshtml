@@ -1,0 +1,151 @@
+﻿
+@{
+    ViewBag.Title = "کنترل فروش ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "SaleForm", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "SaleControl" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="ApplicantManagement.SalePlanId" ng-blur="GetAnnRow()" name="SalePlanId" allow-only-number maxlength="3" required>
+                                    </div>
+                                </div>
+
+                            </div>
+                            @*<div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">اطلاعیه</label>
+                                        <select class="mdb-select colorful-select dropdown-primary md-form col-md-6" id="annc_row" ng-model="ApplicantManagement.annc_row" ng-change="GetAnnCarRow()">
+                                            <option value="">انتخاب اطلاعیه</option>
+                                            <option ng-repeat="item in data.annc_row" [value]="item">{{item.annc_row}} </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">ردیف اطلاعیه </label>
+                                        <select class="mdb-select colorful-select dropdown-primary md-form col-md-6" id="annc_car_row" ng-model="ApplicantManagement.annc_car_row" ng-change="GetCrclRow()">
+                                            <option value="">انتخاب ردیف اطلاعیه</option>
+                                            <option ng-repeat="item in data.annc_car_row" [value]="item">{{item.annc_car_row}} </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">بخشنامه </label>
+                                        <select class="mdb-select colorful-select dropdown-primary md-form col-md-6" id="crcl_row" ng-model="ApplicantManagement.crcl_row" ng-change="GetTypeDesc()">
+                                            <option value="">انتخاب بخشنامه </option>
+                                            <option ng-repeat="item in data.crcl_row" [value]="item">{{item.crcl_row}} </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>*@
+                            @*<div class="row">
+                                    <label ng-model="car_type_desc">{{data.car_type_desc}} </label>
+                                    <label class="type_car-label" ng-model="sharhannc_row">{{sharhannc_row}} </label>
+                                </div>*@
+
+                        </div>
+
+                        <hr />
+
+                        <div class="form-actions">
+                            <div class="text-right">
+
+                                <button ng-disabled="SaleControl.$invalid" type="submit" class="btn btn-primary  btn-rounded btnexc" name="action:StageNoLottryExcelReport">
+                                    <i class="fas fa-download"></i>
+                                    خروجی اکسل کنترل اصلی با سیستم اعلام
+                                </button>
+                                <button ng-disabled="SaleControl.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="GetStageNoLottry()"><i class="fas fa-search"></i> کنترل اصلی با سیستم اعلام</button>
+                            </div>
+                            <br />
+                            <div class="text-right">
+
+                                <button ng-disabled="SaleControl.$invalid" type="submit" class="btn btn-primary  btn-rounded btnexc" name="action:LottryNoStageExcelReport">
+                                    <i class="fas fa-download"></i>
+                                    خروجی اکسل سیستم اعلام با کنترل اصلی
+                                </button>
+                                <button ng-disabled="SaleControl.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="GetLottryNoStage()"><i class="fas fa-search"></i> کنترل سیستم اعلام با اصلی</button>
+                            </div>
+                            
+                            <br />
+                            <div class="text-right">
+
+                                <button ng-disabled="SaleControl.$invalid" type="submit" class="btn btn-primary pull-right btn-rounded" name="action:DealerCrmNoLottryExcelReport">
+                                    <i class="fas fa-download"></i>
+                                    خروجی اکسل کنترل سیستم فروش با سیستم اعلام
+                                </button>
+                                <button ng-disabled="SaleControl.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="GetDealerCrmNoLottry()"><i class="fas fa-search"></i> سیستم فروش با سیستم اعلام</button>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">  لیست اشخاص</h4>
+                                    <h6 class="card-subtitle"></h6>
+                                </div>
+                                <div class="table-responsive" id="tblCustomers">
+                                    <table class="table table-hover">
+                                        
+                                        <thead>
+                                            <tr>
+
+                                                <th class="text-center" scope="col">نام  </th>
+                                                <th class="text-center" scope="col"> نام خانوادگی </th>
+                                                <th class="text-center" scope="col">کد ملی</th>
+                                              
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr dir-paginate="win in data.winStageNoLottryList|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.winStageNoLottryList.length >0">
+                                               
+                                                <td class="text-center">{{win.FIRSTNAME}}</td>
+                                                <td class="text-center">{{win.LASTNAME}}</td>
+                                                <td class="text-center">{{win.NATIONALCODE}}</td>
+                                              
+                                            </tr>
+
+                                            <tr dir-paginate="win in data.winLottryNoStageList|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.winLottryNoStageList.length >0">
+                                             
+                                                <td class="text-center">{{win.FIRSTNAME}}</td>
+                                                <td class="text-center">{{win.LASTNAME}}</td>
+                                                <td class="text-center">{{win.NATIONAL_ID}}</td>
+                                              
+                                            </tr>
+
+                                            <tr dir-paginate="win in data.winDealerCrmNoLottryList|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.winDealerCrmNoLottryList.length >0">
+                                               
+                                                @*<td class="text-center">{{win.FIRSTNAME}}</td>
+                                                <td class="text-center">{{win.LASTNAME}}</td>*@
+                                                <td class="text-center">{{win.NATIONAL_ID}}</td>
+                                            
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/AngularController/SaleControl.js"></script>

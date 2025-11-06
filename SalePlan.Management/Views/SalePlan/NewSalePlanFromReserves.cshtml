@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewBag.Title = "ایجاد لیست منتخبین از محل لیست رزرو";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("WinnersNationalIdExcelReport", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "createnewsaleplan" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div action="#">
+                        <div class="form-body">
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع طرح</label>
+                                        <select class="form-control" placeholder="نوع طرح ..." ng-model="reserveApp.salePlanType" ng-change="GetLatestSalePlans()" name="car_type"
+                                                ng-options="r.ID as r.SALETOTALDESC for r in data.salePlanTypes"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شماره طرح</label>
+                                        <select class="form-control" placeholder="شماره طرح ..." ng-model="reserveApp.SalePlanId" ng-change="GetSalePlanInfo()" name="car_type"
+                                                ng-options="r.SalePlanId as r.SalePlanId +'('+r.CarType+')'  +'-'+r.SalePlanType+'-'+'رزرو:('+r.ReserveCount+')' for r in data.salePlans"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">خودروی ثبت نامی</label>
+                                        <select class="form-control" placeholder="خودرو ..." ng-model="reserveApp.car_type" name="car_type"
+                                                ng-options="r.car_type as r.car_type +'('+r.count+')' for r in data.salePlanInfo"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">تعداد جهت فراخوان</label>
+
+                                        <input type="text" ng-disabled="data.newSalePlanId!=0" class="form-control"
+                                               placeholder="تعداد جهت فراخوان ..." ng-model="reserveApp.ApplicantCount" name="call_count" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12" ng-show="data.newSalePlanId!=0" style="margin-top: 24px;">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">  جزئیات طرح انتخاب شده</h4>
+                                        <h6 class="card-subtitle"></h6>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center" scope="col">نوع خودرو</th>
+                                                    <th class="text-center" scope="col">اولویت اول</th>
+                                                    <th class="text-center">نوع طرح</th>
+                                                    <th class="text-center">تعداد</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="bg-danger" dir-paginate="win in data.salePlanInfo|itemsPerPage:data.itemsPerPage" total-items="100">
+                                                    <td class="text-center">{{win.car_type}}</td>
+                                                    <td class="text-center">{{win.first_priority}}</td>
+                                                    <td class="text-center">{{win.salePlan_type}}</td>
+                                                    <td class="text-center">{{win.count}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-actions">
+                                <div class="text-right">
+                                    <button type="button" ng-show="data.newSalePlanId==0" ng-disabled="createnewsaleplan.$invalid" class="btn btn-success btn-rounded" ng-click="CreateNewSalePlan()">
+                                        <i class="fas fa-check-circle-o"></i>
+                                        ارسال و ایجاد طرح جدید
+                                    </button>
+
+                                    <span class="alert-success text-large rounded-pill" style="padding:8px;" ng-show="data.newSalePlanId!=0">
+                                        <i ng-click="ClearForm()" class="fa fa-close" style="cursor: pointer;" title="خالی کردن فرم و ایجاد طرح جدید"></i>
+                                        <span>
+                                            طرح جدید با شماره <span ng-bind="data.newSalePlanId" class="text-bold text-danger text-large" style="font-size: 21px;"></span> و با جزئیات ذیل ایجاد شد .
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<script src="~/Scripts/AngularController/CreateApplicantsFromReserves.js"></script>

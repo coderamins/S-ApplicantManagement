@@ -1,0 +1,71 @@
+﻿
+@{
+    ViewBag.Title = "فرم ثبت فایل ضمیمه شکایت ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "،FileComplaints" }))
+{
+
+    <div class="row" id="mainform" ng-controller="SaleFormController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label"> شماره شکایت  </label>
+                                        <input type="number" class="form-control" id="value" ng-model="comp.WfNumber" />
+                                        <p ng-show="FileComplaint.WfNumber.$invalid && !FileComplaint.WfNumber.$pristine" class="help-block text-danger">نام وارد نشده است !</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="control-label">کدملی  </label>
+                                <input type="text" class="form-control" id="value-end" ng-model="comp.NationalID" allow-only-number maxlength="10" />
+                                <p ng-show="FileComplaint.Nationalid.$invalid && !FileComplaint.Nationalid.$pristine" class="help-block text-danger">کدملی نامعتبر !</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label"> شماره پرونده  </label>
+                                    <input type="number" class="form-control" id="value-end" ng-model="comp.FileNo" />
+                                    <p ng-show="FileComplaint.FileNo.$invalid && !FileComplaint.FileNo.$pristine" class="help-block text-danger">نام وارد نشده است !</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>انتخاب فایل</label>
+                                <input type="file" name="saleplan_file" id="saleplan_file" ng-model="FileComplaint.File" required multiple />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="text-right">
+                            <button ng-disabled="FileComplaints.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="FileComplaints()" ng-keydown="FileComplaints()"><i class="fas fa-save"></i> افزودن فایل به شکایت</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/FileComplaits.js"></script>

@@ -1,0 +1,41 @@
+# Build artifacts
+[Pp]ackages/
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Visual Studio artifacts
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+
+# Temporary files
+*.tmp
+*.tmp_proj
+*.log
+/packages
+
+# Package manager files
+project.lock.json  # For .NET Core
+packages/          # For older .NET Framework projects (if used)
+NuGet.config       # If using NuGet
+
+# IDE-specific files (optional)
+*.userprefs        # MonoDevelop/Xamarin Studio
+
+# Sensitive information (optional)
+*.ConnectionString  # Redact with placeholders if included
+
+# Third-party libraries (optional, use patterns based on your structure)
+thirdparty/
+lib/

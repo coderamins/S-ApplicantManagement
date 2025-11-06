@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewBag.Title = "کنترل محدودیت منتخبین";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "removeIKCOSaipaBuy" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <form name="RemoveIKCOSaipaBuy" ng-form="RemoveIKCOSaipaBuy">
+                                <div class="col-md-6">
+                                    <fieldset>
+                                        <legend style="font-size:14px">کنترل محدودیت منتخبین</legend>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label">شماره طرح فروش</label>
+                                                    <input type="text" class="form-control" placeholder="شماره طرح فروش ..." ng-model="refinement.SalePlanId" name="SalePlanId" required>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" value="0" ng-model="refinement.CommitStatus" />
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label">نوع طرح</label>
+                                                    <select ng-model="refinement.SalePlanType" class="form-control" name="WinnerType" required>
+                                                        <option value="1">جوانی</option>
+                                                        <option value="0">عادی</option>
+                                                        <option value="2">فرسوده</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label">محدودیت خرید (به ماه)</label>
+                                                    <input type="number" class="form-control" placeholder="محدودیت خرید (به ماه)" ng-model="refinement.BuyLimitation" name="BuyLimitation">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div>
+                                                <label class="alert-warning">
+                                                    تعداد خرید از سایپا : <span ng-bind="$scope.SaipaCount"></span>
+                                                </label>
+                                            </div>
+                                            <div>
+                                                <label class="alert-warning">
+                                                    تعداد خرید از ایران خودرو : <span ng-bind="$scope.IKCOCount"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                    </fieldset>
+                                </div>
+
+                                <div class="form-actions">
+                                    <div class="text-right">
+                                        <button ng-disabled="removeIKCOSaipaBuy.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="RemovePrevBuyFromSaipaOrIKCO()">
+                                            <i class="fas fa-trash-o"></i>
+                                            اعمال محدودیت 
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<script src="~/Scripts/AngularController/RefinementWinners.js"></script>
+

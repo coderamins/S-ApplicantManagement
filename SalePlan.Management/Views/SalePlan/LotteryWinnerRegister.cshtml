@@ -1,0 +1,110 @@
+﻿
+@{
+    ViewBag.Title = "LotteryWinnerRegister";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "lotterywinner" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="ApplicantManagement.saleplan_id" name="saleplan_id" required>
+                                        <p ng-show="lotterywinner.saleplan_id.$invalid && !lotterywinner.saleplan_id.$pristine" class="help-block text-danger">طرح فروش الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد جدول (sale{?})</label>
+                                        <input type="text" class="form-control" placeholder="کد جدول ..." ng-model="ApplicantManagement.SaleNo" name="SaleNo" required>
+                                        <p ng-show="lotterywinner.SaleNo.$invalid && !lotterywinner.SaleNo.$pristine" class="help-block text-danger">کد جدول الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">سریال stagewinner</label>
+                                        <input type="text" class="form-control" placeholder="سریال stagewinner ..." ng-model="ApplicantManagement.
+                                               " name="StageWinnerSrls" required>
+                                        <p ng-show="lotterywinner.StageWinnerSrls.$invalid && !lotterywinner.StageWinnerSrls.$pristine" class="help-block text-danger">شماره سریال (stagewinner) الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button ng-disabled="lotterywinner.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="data.RegisterLotteryWinners(newPageNumber)"><i class="fas fa-search"></i> ثبت برندگان </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">  لیست برندگان قرعه کشی</h4>
+                    <h6 class="card-subtitle"></h6>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th colspan="9">
+                                    تعداد <label>{{data.LotteryWinners.length}}</label> رکورد یافت شد .
+                                </th>
+                            </tr>
+                        </thead>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th class="text-center" scope="col">شماره ردیف قرعه کشی</th>
+                                <th class="text-center" scope="col">کد ملی</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">نام</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">نام خانوادگی</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">خودرو</th>
+                                <th class="text-center" ng-show="WinnerType==3" scope="col">موبایل</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr dir-paginate="win in data.LotteryWinners|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.LotteryWinners.length >0">
+                                <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                                <td class="text-center">{{win.SRL}}</td>
+                                <td class="text-center">{{win.NATIONAL_ID}}</td>
+
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.firstname}}</td>
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.lastname}}</td>
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.car}}</td>
+                                <td ng-show="WinnerType==3" class="text-center">{{win.mobileno}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="13" ng-show="LotteryWinners.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                            </tr>
+                        </tbody>
+                        @*<tfoot>
+                                <tr>
+                                    <td align="center" colspan="13">
+                                        <dir-pagination-controls max-size="8"
+                                                                 direction-links="true"
+                                                                 boundary-links="true"
+                                                                 on-page-change="data.GetDealerCapacity(newPageNumber)">
+                                        </dir-pagination-controls>
+                                    </td>
+                                </tr>
+                            </tfoot>*@
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/LotteryWinnersController.js"></script>

@@ -1,0 +1,132 @@
+﻿
+@{
+    ViewBag.Title = " ثبت طرح فروش";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "EnrollSaleplans" }))
+{
+    <div class="row" ng-controller="SaleFormController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="ApplicantManagement.SALEPLAN_ID" ng-blur="CheckSaleplan();TypeSaleplan()" name="SalePlanId" allow-only-number maxlength="3" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شماره سريال طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="شماره سريال طرح فروش ..." ng-model="ApplicantManagement.SALEPLAN_SRL" name="SalePlanSRL" allow-only-number maxlength="3" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label"> تاریخ شروع ثبت نام </label>
+                                        <input type="text" placeholder="1400/02/03" class="form-control" ng-jalaali-flat-datepicker
+                                               datepicker-config="datepickerConfig" gregorian-formatted-picked-date="gfdate"
+                                               gregorian-picked-date="gdate" name="startDate" ng-model="ApplicantManagement.REGISTER_START_DATE" data-ng-pattern="datePattern" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label"> تاریخ پايان ثبت نام </label>
+                                        <input type="text" placeholder="1400/02/03" class="form-control" ng-jalaali-flat-datepicker
+                                               datepicker-config="datepickerConfig" gregorian-formatted-picked-date="gfdate"
+                                               gregorian-picked-date="gdate" name="endDate" ng-model="ApplicantManagement.REGISTER_END_DATE" data-ng-pattern="datePattern" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label"> تاریخ قرعه كشي </label>
+                                        <input type="text" placeholder="1400/02/03" class="form-control" ng-jalaali-flat-datepicker
+                                               datepicker-config="datepickerConfig" gregorian-formatted-picked-date="gfdate"
+                                               gregorian-picked-date="gdate" name="lottoryDate" ng-model="ApplicantManagement.LOTTERY_DATE" data-ng-pattern="datePattern" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع طرح </label>
+                                        <br />
+                                        <select class="mdb-select colorful-select dropdown-primary md-form col-md-12" id="TypeSalePlan" ng-model="ApplicantManagement.TYPE_CODE" required>
+                                            <option ng-repeat="spd in TYPE_CODE" [value]="item" required>{{spd.TYPE_DESC}} </option>
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr />
+                            <div class="form-actions">
+                                <div class="col-md-5" ng-hide="data.saleplan_details.length>0">
+                                    <button ng-disabled="EnrollSaleplans.$invalid" style="width:100%" type="button" class="btn btn-success btn-rounded" ng-click="EnrollSaleplan()">
+                                        <i class="fas fa-refresh"></i>  ثبت طرح فروش
+                                    </button>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="form-actions" ng-show="data.saleplan_details.length>0">
+                                <div class="col-md-5" style="text-align:center;">
+                                    <button ng-disabled="EnrollSaleplans.$invalid" style="width:100%" type="button" class="btn btn-danger btn-rounded" ng-click="UpdateSalePlan()">
+                                        <i class="fas fa-refresh"></i> ثبت تغييرات جديد
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 " ng-show="data.saleplan_details.length>0">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <table id="product_docs" class="display table table-hover dataTable" style="width:100%" role="grid" aria-describedby="range-search_info">
+                            <thead>
+                                <tr role="row">
+                                    <th>شماره اطلاعيه </th>
+                                    <th>شماره بخشنامه </th>
+                                    <th>كد خودرو </th>
+                                    <th>تعداد شركت كننده </th>
+                                    <th>تعداد فاقد شرايط </th>
+                                    <th>شرح بخشنامه </th>
+                                    <th>شرح خودرو  </th>
+                                    <th> ظرفيت فروش  </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr role="row" ng-repeat="spd in data.saleplan_details" ng-show="data.saleplan_details.length>0">
+                                    <td>{{spd.ANNC_ROW}}</td>
+                                    <td>{{spd.CAR_ROW}}</td>
+                                    <td>{{spd.CRCL_ROW}}</td>
+                                    <td>{{spd.REGISTER_CNT}}</td>
+                                    <td>{{spd.CANCEL_CNT}}</td>
+                                    <td>{{spd.CRCL_ROW_DESC}}</td>
+                                    <td>{{spd.CAR_TYPE_DESC}}</td>
+                                    <td>{{spd.ANNC_ROW_CAPACITY}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/EnrollApplicantManagement.js"></script>

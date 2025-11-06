@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewBag.Title = "NajiList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">فیلتر جستجو</h4>
+                <div action="#">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">نام جدول ديتا بيس</label>
+                                    <input type="text" class="form-control" id="SaleVersion" placeholder="Sale10 ..." name="SaleVersion" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="text-right">
+                            <button type="button" class="btn btn-success btn-rounded" onclick=""><i class="fas fa-search"></i> جستجو</button>
+                            <button type="submit" id="btn_Excel" onclick="Exportexcel()" class="btn btn-primary pull-right btn-rounded">
+                                <i class="fas fa-download"></i>
+                                خروجی اکسل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery.min.js"></script>
+<script src="~/Scripts/JqueryController/GetNajiList.js"></script>

@@ -1,0 +1,130 @@
+﻿
+@{
+    ViewBag.Title = "ایجاد فراخوان جدید";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("WinnersNationalIdExcelReport", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "createnewsaleplan" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع طرح</label>
+                                        <select ng-disabled="data.newSalePlanId!=0" class="form-control" ng-model="applevoc.javani" ng-change="GetRegisteredCarTypes()">
+                                            <option value="0">عادی</option>
+                                            <option value="1">جوانی</option>
+                                            <option value="2">فرسوده</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع فراخوان</label>
+                                        <select ng-disabled="data.newSalePlanId!=0" class="form-control" placeholder="اولویت..." ng-model="applevoc.callType" ng-change="GetRegisteredCarTypes()">
+                                            <option value="0">فراخوان شده/واریز نشده</option>
+                                            <option value="-7">فراخوان نشده</option>
+                                            <option value="10">سال جاری فراخوان نشده اند</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع طرح فراخوان</label>
+                                        <select ng-disabled="data.newSalePlanId!=0" class="form-control chosen-default chosen-totaltypes" placeholder="اولویت..." ng-model="applevoc.totaltypes" multiple ng-change="GetRegisteredCarTypes()"
+                                                ng-options="r.ID as r.SALETOTALDESC for r in saleTotalDetails"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">اولویت</label>
+                                        <select ng-disabled="data.newSalePlanId!=0" class="form-control chosen-rtl chosen-priority" placeholder="اولویت..." ng-model="applevoc.priority" multiple ng-change="GetRegisteredCarTypes()"
+                                                ng-options="r.id as r.DELIVERDATE_DESC for r in DeliverDates"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label">خودروی ثبت نامی</label>
+                                        <select ng-disabled="data.newSalePlanId!=0" class="form-control chosen-rtl chosen-cartypes" placeholder="خودرو ..." ng-model="applevoc.car_type" name="car_type" multiple
+                                                ng-options="r.CAR_TYPE_VALUE as r.CAR_TYPE_NAME for r in RegisteredCarTypes"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <input type="text" ng-disabled="data.newSalePlanId!=0" class="form-control" placeholder="تعداد جهت فراخوان ..." ng-model="applevoc.call_count" name="call_count" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div class="text-right">
+                                    <button type="button" ng-show="data.newSalePlanId==0" ng-disabled="createnewApplicantManagement.$invalid" class="btn btn-success btn-rounded" ng-click="CreateNewSalePlan()">
+                                        <i class="fas fa-check-circle-o"></i>
+                                        ارسال و ایجاد طرح جدید
+                                    </button>
+
+                                    <span class="alert-success text-large rounded-pill" style="padding:8px;" ng-show="data.newSalePlanId!=0">
+                                        <i ng-click="ClearForm()" class="fa fa-close" style="cursor: pointer;" title="خالی کردن فرم و ایجاد طرح جدید"></i>
+                                        <span>
+                                            طرح جدید با شماره <span ng-bind="data.newSalePlanId" class="text-bold text-danger text-large" style="font-size: 21px;"></span> و با جزئیات ذیل ایجاد شد .
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-12"  ng-show="data.newSalePlanId!=0" style="margin-top: 24px;">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">  جزئیات طرح جدید</h4>
+                                        <h6 class="card-subtitle"></h6>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center" scope="col">نوع خودرو</th>
+                                                    <th class="text-center" scope="col">موعد تحویل</th>
+                                                    <th class="text-center" >نوع طرح</th>
+                                                    <th class="text-center" >تعداد</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="bg-danger" dir-paginate="win in data.salePlanInfo|itemsPerPage:data.itemsPerPage" total-items="100">
+                                                    <td class="text-center">{{win.car_type}}</td>
+                                                    <td class="text-center">{{win.deliverdate_desc}}</td>
+                                                    <td class="text-center">{{win.salePlan_type}}</td>
+                                                    <td class="text-center">{{win.count}}</td>              
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<script src="~/Scripts/AngularController/CreateApplicantEvocation.js"></script>

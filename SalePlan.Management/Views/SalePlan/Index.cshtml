@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="ApplicantManagement.saleplan_id">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button type="button" class="btn btn-success btn-rounded" ng-click="data.GetSalePlans(newPageNumber)"><i class="fas fa-search"></i> جستجو</button>
+                                @*<button type="submit" name="action:ProductExcelReport" class="btn btn-primary pull-right btn-rounded">
+                                        <i class="fas fa-download"></i>
+                                        خروجی اکسل
+                                    </button>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">جدول لیست طرح های فروش</h4>
+                    <h6 class="card-subtitle"></h6>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">کد طرح فروش</th>
+                                <th scope="col">شماره اطلاعیه</th>
+                                <th scope="col">ردیف اطلاعیه</th>
+                                <th scope="col">خودرو</th>
+                                <th scope="col">ظرفیت اصلی</th>
+                                <th scope="col"> ظرفیت رزرو</th>
+                                <th scope="col" class="text-center" style="width:120px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr dir-paginate="prop in data.SalePlans|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.SalePlans.length >0">
+                                <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                                <td class="text-center">{{prop.saleplan_id}}</td>
+                                <td class="text-center">{{prop.annc_row}}</td>
+                                <td class="text-center">{{prop.annc_car_row}}</td>
+                                <td class="text-center">{{prop.car_row}}</td>
+                                <td class="text-center">{{prop.main_capacity}}</td>
+                                <td class="text-center">{{prop.reserve_capacity}}</td>
+                                <td class="text-center"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="13" ng-show="SalePlans.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td align="center" colspan="13">
+                                    <dir-pagination-controls max-size="8"
+                                                             direction-links="true"
+                                                             boundary-links="true"
+                                                             on-page-change="data.GetSalePlans(newPageNumber)">
+                                    </dir-pagination-controls>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/SalePlanController.js"></script>
+

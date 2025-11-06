@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "فرم پیگیری شکایت ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("TrackingComplaints", "SaleForm", FormMethod.Get, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "TrackingComplaints" }))
+{
+    <div class="row" id="mainform" ng-controller="SaleFormController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label"> شماره پیگیری  </label>
+                                        <input type="number" class="form-control" id="value-end" ng-model="comp.TrackingNumber" required />
+                                        <p ng-show="TrackingComplaint.TrackingNumber.$invalid && !TrackingComplaint.TrackingNumber.$pristine" class="help-block text-danger">نام وارد نشده است !</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button ng-disabled="TrackingComplaints.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="TrackingComplaints()"><i class="fas fa-save"></i> پیگیری شکایت</button>
+                    </div>
+                    <br />
+                    <div class="row" ng-show="Show">
+                        <div class="alert alert-success" role="alert">
+                            {{trackingShow}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/TrackingComplaints.js"></script>

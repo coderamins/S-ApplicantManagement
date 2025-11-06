@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "بارگذاری لیست طرح ها";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "exportdealercapExcel" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>انتخاب فایل</label>
+                                        <input type="file" name="saleplan_file" id="saleplan_file" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button type="button" ng-disabled="exportdealercapExcel.$invalid" class="btn btn-success btn-rounded" ng-click="UploadSalePlanExcel()">
+                                    <i class="fas fa-search"></i> بارگذاری فایل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/AngularController/SalePlanController.js"></script>
+
+
+
+

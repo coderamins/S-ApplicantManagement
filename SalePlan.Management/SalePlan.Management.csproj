@@ -1,0 +1,883 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{462B47C2-EA1A-4933-87ED-6DF0A1141AB2}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SalePlan.Management</RootNamespace>
+    <AssemblyName>SalePlan.Management</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net, Version=0.1.4141.31969, Culture=neutral, PublicKeyToken=f3bc8f8c31beeb49, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net.0.1.0\lib\net35\BCrypt.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.11.3.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.11.3\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=5.4.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.5.4.2\lib\net45\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Cryptography.Internal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cryptography.Internal.1.0.0-rc1-final\lib\net451\Microsoft.AspNet.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.DataProtection, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.DataProtection.1.0.0-rc1-final\lib\net451\Microsoft.AspNet.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.DataProtection.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.DataProtection.Abstractions.1.0.0-rc1-final\lib\net451\Microsoft.AspNet.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.DataProtection.Extensions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.DataProtection.Extensions.1.0.0-rc1-final\lib\net451\Microsoft.AspNet.DataProtection.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Cookies, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Cookies.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Core.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cryptography.Internal, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cryptography.Internal.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Extensions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Extensions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebUtilities, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.WebUtilities.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.WebUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Configuration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.1.0.0-rc1-final\lib\net451\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Binder.1.0.0-rc1-final\lib\net451\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.1.0.0-rc1-final\lib\net451\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.ObjectPool, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.ObjectPool.2.2.0\lib\netstandard2.0\Microsoft.Extensions.ObjectPool.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.OptionsModel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.OptionsModel.1.0.0-rc1-final\lib\net451\Microsoft.Extensions.OptionsModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.PlatformAbstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.PlatformAbstractions.1.0.0-rc1-final\lib\net451\Microsoft.Extensions.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.WebEncoders, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.WebEncoders.2.2.0\lib\netstandard2.0\Microsoft.Extensions.WebEncoders.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Net.Http.Headers, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Net.Http.Headers.2.2.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.1.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.1.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.1.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.1.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.1.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.4.5.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="OfficeOpenXml.Extends, Version=1.0.6.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\OfficeOpenXml.Extends.1.0.6.0\lib\net40\OfficeOpenXml.Extends.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PGK.Extensions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f93e897f802ddcb7, processorArchitecture=MSIL">
+      <HintPath>..\packages\PGK.Extensions.2011.6\lib\PGK.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="RabbitMQ.Client, Version=7.0.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce, processorArchitecture=MSIL">
+      <HintPath>..\packages\RabbitMQ.Client.7.1.1\lib\netstandard2.0\RabbitMQ.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.11.7.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.11.7\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Smile.JalaliDatePicker, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Smile.JalaliDatePicker.2.0.0\lib\net40\Smile.JalaliDatePicker.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Packaging, Version=4.0.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Packaging.4.7.0\lib\net46\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.8.0.0\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.4.5.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.4.5.0\lib\net461\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Permissions.4.5.0\lib\net461\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.4.5.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.RateLimiting, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.RateLimiting.8.0.0\lib\net462\System.Threading.RateLimiting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.7\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="content\chosen.min.css" />
+    <Content Include="content\font-awesome.css" />
+    <Content Include="content\font-awesome.min.css" />
+    <Content Include="content\jquery-confirm.min.css" />
+    <Content Include="content\jquery.toast.css" />
+    <Content Include="content\ng-jalaali-flat-datepicker.min.css" />
+    <Content Include="content\pwt-datepicker.css" />
+    <Content Include="content\style.min.css" />
+    <Content Include="fonts\fontawesome\fontawesome-webfont.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="images\auth-bg.jpg" />
+    <Content Include="images\chosen-sprite%402x.png" />
+    <Content Include="images\chosen-sprite.png" />
+    <Content Include="images\header-logo.png" />
+    <Content Include="images\header-logo2.png" />
+    <Content Include="images\ico\android-icon-144x144.png" />
+    <Content Include="images\ico\android-icon-192x192.png" />
+    <Content Include="images\ico\android-icon-36x36.png" />
+    <Content Include="images\ico\android-icon-48x48.png" />
+    <Content Include="images\ico\android-icon-72x72.png" />
+    <Content Include="images\ico\android-icon-96x96.png" />
+    <Content Include="images\ico\apple-icon-114x114.png" />
+    <Content Include="images\ico\apple-icon-120x120.png" />
+    <Content Include="images\ico\apple-icon-144x144.png" />
+    <Content Include="images\ico\apple-icon-152x152.png" />
+    <Content Include="images\ico\apple-icon-180x180.png" />
+    <Content Include="images\ico\apple-icon-57x57.png" />
+    <Content Include="images\ico\apple-icon-60x60.png" />
+    <Content Include="images\ico\apple-icon-72x72.png" />
+    <Content Include="images\ico\apple-icon-76x76.png" />
+    <Content Include="images\ico\apple-icon-precomposed.png" />
+    <Content Include="images\ico\apple-icon.png" />
+    <Content Include="images\ico\browserconfig.xml" />
+    <Content Include="images\ico\favicon-16x16.png" />
+    <Content Include="images\ico\favicon-32x32.png" />
+    <Content Include="images\ico\favicon-96x96.png" />
+    <Content Include="images\ico\favicon.ico" />
+    <Content Include="images\ico\ms-icon-144x144.png" />
+    <Content Include="images\ico\ms-icon-150x150.png" />
+    <Content Include="images\ico\ms-icon-310x310.png" />
+    <Content Include="images\ico\ms-icon-70x70.png" />
+    <Content Include="images\loginbg.jpg" />
+    <Content Include="images\logo-icon.png" />
+    <Content Include="images\logo-text.png" />
+    <Content Include="images\logo.jpg" />
+    <Content Include="images\niroofarab.png" />
+    <Content Include="images\profile-pic.jpg" />
+    <Content Include="images\profile.jpg" />
+    <Content Include="images\property\cov03483ce723104fbe89770e7a826daf94.jpeg" />
+    <Content Include="images\property\cov0427016dc5364884a7526fd4fa7d2ef6.jpeg" />
+    <Content Include="images\property\cov0428532a1bf14a71a8e4f8b826ff0e9b.jpeg" />
+    <Content Include="images\property\cov06f9826b9f6748f1b6f596e71ffe5467.jpeg" />
+    <Content Include="images\property\cov078ccf15108248fba54328f1ddfa998a.jpeg" />
+    <Content Include="images\property\cov09b6b6291afd495db4bf9d7c785e3b22.jpeg" />
+    <Content Include="images\property\cov0ae123b875f84a7e9ae59375feba57cd.jpeg" />
+    <Content Include="images\property\cov0b7aaf0324094089b7690666e32b96c5.jpeg" />
+    <Content Include="images\property\cov0d24e6b19f0d432596b0f2ddc6da73ef.jpeg" />
+    <Content Include="images\property\cov12e7c33d57394acc9799727900b13b76.jpeg" />
+    <Content Include="images\property\cov20bf74ad4a7d411e83095490916f12f0.jpeg" />
+    <Content Include="images\property\cov21a4e8d8c53f42ebb426b6c641235bf9.jpeg" />
+    <Content Include="images\property\cov2de7df25ef974aec810240c2f5c204e8.jpeg" />
+    <Content Include="images\property\cov30c24d83b44b4c51b2849f7d66e245ad.jpeg" />
+    <Content Include="images\property\cov31e80696b1444437b0143ab843ce62b5.jpeg" />
+    <Content Include="images\property\cov393ed20f42ad424fa8aa05312e76462e.jpeg" />
+    <Content Include="images\property\cov3b783367c1714614873f13a74528286b.jpeg" />
+    <Content Include="images\property\cov3ee0d1cf494a4188b54bdd0d4e15859f.jpeg" />
+    <Content Include="images\property\cov409dd267ed3d46ccb000dc8ee1d71b65.jpeg" />
+    <Content Include="images\property\cov415c62a2f0d44911bb8c66d5abea3a36.jpeg" />
+    <Content Include="images\property\cov4e89f7dc9e844cc797ebdfca6d478ce7.jpeg" />
+    <Content Include="images\property\cov5018c4d8b7c249aa84b91d6318ca0ed8.jpeg" />
+    <Content Include="images\property\cov53f1386987c54320a195dce236649e58.jpeg" />
+    <Content Include="images\property\cov5af093f7fe364c1d8f7649f970f750d8.jpeg" />
+    <Content Include="images\property\cov5bebe331a196499696e61d5b4d8da11e.jpeg" />
+    <Content Include="images\property\cov5da9ba395b974e248d7e70b8540499c8.jpeg" />
+    <Content Include="images\property\cov5f57271482a34cc28f31704ac74c4ca6.jpeg" />
+    <Content Include="images\property\cov5ff734b9ea3a4950a887a72bced8e7ae.jpeg" />
+    <Content Include="images\property\cov613f917e014943729c82df9e17981a4b.jpeg" />
+    <Content Include="images\property\cov6363c368399c48f799ef5390aaafbaf1.jpeg" />
+    <Content Include="images\property\cov672d24a4b3004979bc5d0494287706c5.jpeg" />
+    <Content Include="images\property\cov6a6adbac6a064eae97d2ccab96f2151f.jpeg" />
+    <Content Include="images\property\cov6c98411aadd7493aa4e1e25d8d659689.jpeg" />
+    <Content Include="images\property\cov70202ab9b0ee49dba0fb46f2f8b76420.jpeg" />
+    <Content Include="images\property\cov7105afc126a44402baad445a10fcd919.jpeg" />
+    <Content Include="images\property\cov77e6318747684fb18dee6ab9d8fe4728.jpeg" />
+    <Content Include="images\property\cov781b0133b3624ed1a9eddeca7610f9cc.jpeg" />
+    <Content Include="images\property\cov8250467f5fbb419f9c25a70a863a6a07.jpeg" />
+    <Content Include="images\property\cov8308b4fbd307472897930eeca51d4438.jpeg" />
+    <Content Include="images\property\cov855b0c51ada440f2932ff41a191078e5.jpeg" />
+    <Content Include="images\property\cov86704c8cf7ca4409ae3b8817f911ec70.jpeg" />
+    <Content Include="images\property\cov8b6e5371c94c4eeda25aa536b87e2b73.jpeg" />
+    <Content Include="images\property\cov8e5ada891b5449cc97a0f57a3dce98ff.jpeg" />
+    <Content Include="images\property\cov92e9da096e974a648f94080143f09747.jpeg" />
+    <Content Include="images\property\cov94ebbc24de604f4490633aa5b3bb1558.jpeg" />
+    <Content Include="images\property\cov961f4930dd094ea28e5047ef5af68acd.jpeg" />
+    <Content Include="images\property\cov978afbd29f35404f9742a167c0723023.jpeg" />
+    <Content Include="images\property\cov9a203ed4f305421199aa5a6845c812c1.jpeg" />
+    <Content Include="images\property\cov9b83d3db74524e2691f3b5347cb4bb49.jpeg" />
+    <Content Include="images\property\cova2648c1acba7462dbf05752db9f7f33b.jpeg" />
+    <Content Include="images\property\cova2f3589640e14a71a535e55f06d7e35e.jpeg" />
+    <Content Include="images\property\cova5a0bd15ba7d429d928134d1d3d36509.jpeg" />
+    <Content Include="images\property\covaa3c6adc156e4221ad6b57b3ab77f650.jpeg" />
+    <Content Include="images\property\covab08ddaad8ac4aef9c4b204d84a29387.jpeg" />
+    <Content Include="images\property\covab5e8414bdd647adb56eb74ea0b5b4fa.jpeg" />
+    <Content Include="images\property\covac91c269a6f74417bf5734412396389e.jpeg" />
+    <Content Include="images\property\covae5e68c81e414520a222d726c6f7bcae.jpeg" />
+    <Content Include="images\property\covb34b4c220bfe4d4391d73737e884eede.jpeg" />
+    <Content Include="images\property\covb9c15cf245774da08f16fae6d44c6a06.jpeg" />
+    <Content Include="images\property\covba512f179ecd4708b5eb7c0e4f4a53c1.jpeg" />
+    <Content Include="images\property\covbc67d793b4904d339edaf2e83dd00d52.jpeg" />
+    <Content Include="images\property\covbf8b635e262b4cc8aacb6e977a73e0ed.jpeg" />
+    <Content Include="images\property\covcb0c012ec7a2453e85adc42a8af06d08.jpeg" />
+    <Content Include="images\property\covcb2ced71a4b240d1bb6e947a1be94ea0.jpeg" />
+    <Content Include="images\property\covcbbe550709054bb8a576b18d99c53808.jpeg" />
+    <Content Include="images\property\covcc75b6b4ffb84fe79545f08e79c83b5f.jpeg" />
+    <Content Include="images\property\covcf46f61a99f44aae8270abb4a92f096f.jpeg" />
+    <Content Include="images\property\covd2822922efcb484f86ca3560c52f1c01.jpeg" />
+    <Content Include="images\property\covd3c5bd9626b9427bb3bd97e2f0d19f14.jpeg" />
+    <Content Include="images\property\covdd266f6cdced407faecb8e6de4395ca2.jpeg" />
+    <Content Include="images\property\covde4551803e784692932e58fcde9892b4.jpeg" />
+    <Content Include="images\property\covdec88000e9a04b16b0c81673ac4ea003.jpeg" />
+    <Content Include="images\property\cove54d73c4a1bf41259405b128d4779208.jpeg" />
+    <Content Include="images\property\cove6524e26e92d4714bcafcac0bc168c19.jpeg" />
+    <Content Include="images\property\cove7d67bea02bd49c093aadf1dc9cd6258.jpeg" />
+    <Content Include="images\property\cove95eb62e654d49c6a70d6685f365c01c.jpeg" />
+    <Content Include="images\property\cove9f6c3cd179d46168c96d918d7b8cf26.jpeg" />
+    <Content Include="images\property\coveaee5283d518407391fd7973c8bc244c.jpeg" />
+    <Content Include="images\property\coveccb69d89e2f42a498ac3b1b636769cf.jpeg" />
+    <Content Include="images\property\covf12e867c2dfa4b4d8d5e49d25715125b.jpeg" />
+    <Content Include="images\property\covf2b9a8b482a343e9869b426f5ef9a5da.jpeg" />
+    <Content Include="images\property\covfcb976d930424d3d9fa3c06f427f0934.jpeg" />
+    <Content Include="images\property\covfd5b7c3ef9944738b1cd434eaeff34ad.jpeg" />
+    <Content Include="images\property\covfde2ddb334844d8eb774f7fa10031821.jpeg" />
+    <Content Include="images\property\covfeb2a42e786642d0ab0101b451b27c87.jpeg" />
+    <Content Include="images\property\img0062dd1846f14a649eba6adb6ba3c027.jpeg" />
+    <Content Include="images\property\img01424053600f4653aea88e5831c59a19.jpeg" />
+    <Content Include="images\property\img0161688cb48b4cc5bcea0f00e93bce6a.jpeg" />
+    <Content Include="images\property\img031cfc73b7be45bda2eefb0f44de3950.jpeg" />
+    <Content Include="images\property\img0769780e83a2437b992f85ea00b99ce2.jpeg" />
+    <Content Include="images\property\img077f673f298740eab4a239b1931eaad3.jpeg" />
+    <Content Include="images\property\img07c59984f548457e91e92c41432f8903.jpeg" />
+    <Content Include="images\property\img091e65278bf1467a9da13452ead457e0.jpeg" />
+    <Content Include="images\property\img091fb6e9bfa54175a495b4c288f4a139.jpeg" />
+    <Content Include="images\property\img0a6f001083674d1da6ad28d153e3e819.jpeg" />
+    <Content Include="images\property\img0b8842e320c246ca9c169648b50440b4.jpeg" />
+    <Content Include="images\property\img0dcef879278c499787403991423f54ba.jpeg" />
+    <Content Include="images\property\img0f5e6803f1c84a3eb09da125db0d7f4e.jpeg" />
+    <Content Include="images\property\img10616771721f413da35b1a7bb09292da.jpeg" />
+    <Content Include="images\property\img11a2567fb20448e2891e86aff1bb1cbe.jpeg" />
+    <Content Include="images\property\img1207b3ccd5ad41d6b52904415d49903a.jpeg" />
+    <Content Include="images\property\img1231f6fab4e847a7bb8428e815fca365.jpeg" />
+    <Content Include="images\property\img1657e3f22bfa49809f73da50a0156de3.jpeg" />
+    <Content Include="images\property\img16c399c2722c49f2824dec246c166849.jpeg" />
+    <Content Include="images\property\img170aa11725464e949e485bef25be8728.jpeg" />
+    <Content Include="images\property\img1963955e68654671b5624d2bc98a9843.jpeg" />
+    <Content Include="images\property\img1acba758876549b2bcce4b82df98ae36.jpeg" />
+    <Content Include="images\property\img1cf3a4509d5b4ca69094f2fdd4a49c52.jpeg" />
+    <Content Include="images\property\img1d289130728d4f45b2a00c5cc82f298c.jpeg" />
+    <Content Include="images\property\img1d6bfde8d489473ab5c1cf5f925a4b30.jpeg" />
+    <Content Include="images\property\img1e727d41c4424110a8592358cadf6b53.jpeg" />
+    <Content Include="images\property\img1ea8958477f1432fbf40e7bfad3eea07.jpeg" />
+    <Content Include="images\property\img1fd6322fb70c4b488cd9f2e04ceb2ef6.jpeg" />
+    <Content Include="images\property\img206afcac4fa7422ab1f9d70aabce09d4.jpeg" />
+    <Content Include="images\property\img20cfea6889164360b211e3d2729de8d8.jpeg" />
+    <Content Include="images\property\img24db57643c2c46a492e7597343f7fb05.jpeg" />
+    <Content Include="images\property\img28748b04482b42b0bba95cdf7b345d69.jpeg" />
+    <Content Include="images\property\img28b90e3329e049fca4afe0177b2f6c4f.jpeg" />
+    <Content Include="images\property\img2980698c02004e81a5ed3391d41a043c.jpeg" />
+    <Content Include="images\property\img2a641c12536a432eb03dc7d8a4aeeb6a.jpeg" />
+    <Content Include="images\property\img2ae7a4198557436887319736a21ae553.jpeg" />
+    <Content Include="images\property\img2bffe128cd824cc7a494900ee4992c10.jpeg" />
+    <Content Include="images\property\img2c38a256bd634fd4b8d2e703f416f9f3.jpeg" />
+    <Content Include="images\property\img2cfcc0f5f0ea4f7394b55fb626876a94.jpeg" />
+    <Content Include="images\property\img2f4bd946cabe4e3684bd8d57d1ba8a68.jpeg" />
+    <Content Include="images\property\img3028f6075dde4749a764122ef4b3ff82.jpeg" />
+    <Content Include="images\property\img308176424f2a45e5b892e7b503b8195e.jpeg" />
+    <Content Include="images\property\img30bf97d33b4b4e52b9a92e4c23b7d700.jpeg" />
+    <Content Include="images\property\img3277d2091400415e888e189b1a2e7a55.jpeg" />
+    <Content Include="images\property\img329c510da86c4a0bb199e8cc7cd5d381.jpeg" />
+    <Content Include="images\property\img345590cb1c2e4485996c3c15c740cbd4.jpeg" />
+    <Content Include="images\property\img34eda41a4cc040078980c4f4858e4ead.jpeg" />
+    <Content Include="images\property\img35ca4aa5b7864b9c8824eb12d99c7a5e.jpeg" />
+    <Content Include="images\property\img3771f026a9404e35ac72da3d15333237.jpeg" />
+    <Content Include="images\property\img38fe46df841e4a48a15ef275d5cf7616.jpeg" />
+    <Content Include="images\property\img3b2c8cf948494b9e98309aaaa653b771.jpeg" />
+    <Content Include="images\property\img3d227b72306748f3b6f09131cd3254ff.jpeg" />
+    <Content Include="images\property\img3d32f9a83c634c0ba2be01ce350c0c47.jpeg" />
+    <Content Include="images\property\img3e7f4f1146c649cbb430952d472b5064.jpeg" />
+    <Content Include="images\property\img3ed145b36cdb4a3caf9415b37c55fd5f.jpeg" />
+    <Content Include="images\property\img3f668e07204549518b9feaed36e89d0d.jpeg" />
+    <Content Include="images\property\img3fccd7adb94f41da8495412cd92b3d3d.jpeg" />
+    <Content Include="images\property\img417e43b6753b4c029493bfa93a5890c7.jpeg" />
+    <Content Include="images\property\img4197507431ce44c0b9a7d525f4f4051a.jpeg" />
+    <Content Include="images\property\img4469d861b49045b1b33bb3b5f9b35039.jpeg" />
+    <Content Include="images\property\img45c5f89751a94a2985690b670ca5f3a2.jpeg" />
+    <Content Include="images\property\img46365603809f4b2d82bb2fa492d1ab65.jpeg" />
+    <Content Include="images\property\img46d8a76de3cc4d26b6a8b1efb49b0f0c.jpeg" />
+    <Content Include="images\property\img4847a532acd44aa98616ab0fc94b79a4.jpeg" />
+    <Content Include="images\property\img48dc0cf50dc24202b1007d027fe69834.jpeg" />
+    <Content Include="images\property\img4b14617c57884936b816bd817d7d944b.jpeg" />
+    <Content Include="images\property\img4b16a9b9f1ca47458378904ce70b07d1.jpeg" />
+    <Content Include="images\property\img4be4bc1b8c234a638f05bde25b024ea8.jpeg" />
+    <Content Include="images\property\img4c08d724d0774c238eae62300db7bf17.jpeg" />
+    <Content Include="images\property\img50d16bd52050483ebadbe005f74f5962.jpeg" />
+    <Content Include="images\property\img516f05d3899648f08b748050cc9ff308.jpeg" />
+    <Content Include="images\property\img561ee45cfc99495097f76d3fe986cb9e.jpeg" />
+    <Content Include="images\property\img571c763cf02d49c68f455ff93f214750.jpeg" />
+    <Content Include="images\property\img59f8a4b8ae3b45d0a58fabdc9c33e13a.jpeg" />
+    <Content Include="images\property\img5a83a56caaa04114896c8e26b0837360.jpeg" />
+    <Content Include="images\property\img5c3929cf730f414bbb8c39a168ae5a5e.jpeg" />
+    <Content Include="images\property\img5db5c8f469364a2e9726ef69954eb8bd.jpeg" />
+    <Content Include="images\property\img5f10ba8e641e4402932b63166b7698c8.jpeg" />
+    <Content Include="images\property\img6094153c6d4945749ccb509020cd518a.jpeg" />
+    <Content Include="images\property\img60df810cc53c498e8739ab97451266ee.jpeg" />
+    <Content Include="images\property\img60f1465f71e14866bb5b51884d43faf6.jpeg" />
+    <Content Include="images\property\img61ba8823126e4ef7bdba1d81dfcb6b1a.jpeg" />
+    <Content Include="images\property\img61cc04bc7dcc4871ae8ea53feba225ce.jpeg" />
+    <Content Include="images\property\img62f42d6833fb44d4a2cb278cd4ad1269.jpeg" />
+    <Content Include="images\property\img6380f74547a24adb92a6c2cebb73282b.jpeg" />
+    <Content Include="images\property\img63e69ac51fea4bfc9c80b66f6a475401.jpeg" />
+    <Content Include="images\property\img642bb2fac95d40b089a59c5316ded022.jpeg" />
+    <Content Include="images\property\img648ddf4fa8e946718a73fcfcbc37aaff.jpeg" />
+    <Content Include="images\property\img689f810dfd244d3d83f8fc0a8508ab2e.jpeg" />
+    <Content Include="images\property\img6bcc60cdb0504189966d98cf14be363e.jpeg" />
+    <Content Include="images\property\img6c89a1d8331b4fada8c59fe71febf6d4.jpeg" />
+    <Content Include="images\property\img6d87f2afa71d43f28a86b1b13a7f366b.jpeg" />
+    <Content Include="images\property\img6e38dcc5990d4db9856fcf720ae89e46.jpeg" />
+    <Content Include="images\property\img6f561814a72d46a3b2a7a64d861377ca.jpeg" />
+    <Content Include="images\property\img6f601e39839c47e9bf1e6716a54ae7b6.jpeg" />
+    <Content Include="images\property\img70156b1638a34c14959c3c7bad207768.jpeg" />
+    <Content Include="images\property\img70e9dd0b3e274fd3bb92b097578ef389.jpeg" />
+    <Content Include="images\property\img72660c3004194c7e89d21d00c6ff7c7a.jpeg" />
+    <Content Include="images\property\img72db135636e24a0ca9440f08f93e1593.jpeg" />
+    <Content Include="images\property\img7337b458006841309c5012cfb07b2f8b.jpeg" />
+    <Content Include="images\property\img7499c6af583d49cab33b107529173f36.jpeg" />
+    <Content Include="images\property\img77eb6069f6a74864bcf1ec5a3cdd9d25.jpeg" />
+    <Content Include="images\property\img78292410d0854772a518e8b39c89dc83.jpeg" />
+    <Content Include="images\property\img7a05655bb3de4f12ba4fffcf47bf154d.jpeg" />
+    <Content Include="images\property\img7c08f01ef36846069d5781e26bb13317.jpeg" />
+    <Content Include="images\property\img7d40c2f20ddf42ee8c6bb5f99cb69cfa.jpeg" />
+    <Content Include="images\property\img7e42ea3b6a6349a2a03bb55180a27805.jpeg" />
+    <Content Include="images\property\img801c640a9d204909b8f2ba0b1f2441f3.jpeg" />
+    <Content Include="images\property\img802ddb5b8e6948cabd7d52f8dce767b5.jpeg" />
+    <Content Include="images\property\img8041a7e51799443da8ebee76ffafaac2.jpeg" />
+    <Content Include="images\property\img80bd7b9522cf4655b7890d8af15db5cb.jpeg" />
+    <Content Include="images\property\img817daf6d86f24c06a52e23516a2a9044.jpeg" />
+    <Content Include="images\property\img82634012829e415ebbd565fb1c445a95.jpeg" />
+    <Content Include="images\property\img83bc298466c04daf97a4d7f686c8306e.jpeg" />
+    <Content Include="images\property\img84b5e537a9c8432398ee7a2105997b8c.jpeg" />
+    <Content Include="images\property\img853c505e9a7942358f696a9c5b916bba.jpeg" />
+    <Content Include="images\property\img85f426d4b2ce46879b0616e00255342d.jpeg" />
+    <Content Include="images\property\img86144b2e7d8848279c797835d9de7812.jpeg" />
+    <Content Include="images\property\img879a2512d8fb49c88fbcfdd576dc8607.jpeg" />
+    <Content Include="images\property\img883c992584a244e5a683b75451e94201.jpeg" />
+    <Content Include="images\property\img8861170fffc346c893ea42a08fc800d8.jpeg" />
+    <Content Include="images\property\img8a250042106b47bea1953771bd038884.jpeg" />
+    <Content Include="images\property\img8a896892aa834a2d8c7a1df77f3e4a01.jpeg" />
+    <Content Include="images\property\img8b0135ad0bf24be99589d4798b1d27c3.jpeg" />
+    <Content Include="images\property\img8bde3be5b5804ab584e818c85c583778.jpeg" />
+    <Content Include="images\property\img8d0095b8457f4a3b8eb84a09d8e284ab.jpeg" />
+    <Content Include="images\property\img8d512c30926c4f39a55339f2b2f52556.jpeg" />
+    <Content Include="images\property\img8e527de0033043b5928f0aee9d35de5a.jpeg" />
+    <Content Include="images\property\img8fa03620e7aa4be2b7a9947f12a9188c.jpeg" />
+    <Content Include="images\property\img939d86d0b18e487eb1a984663eee0a9f.jpeg" />
+    <Content Include="images\property\img94176b56071343538be6f15ef01ec82f.jpeg" />
+    <Content Include="images\property\img941ac9505e894822be686f561f17122b.jpeg" />
+    <Content Include="images\property\img963c5626ed0e43c69f26a00d2e7b6532.jpeg" />
+    <Content Include="images\property\img96bffefabfbe4a07bd3b276b1efa2a13.jpeg" />
+    <Content Include="images\property\img96d3539882884112806223bacd02219a.jpeg" />
+    <Content Include="images\property\img971fb6cf82e7445bae658175ef4a555d.jpeg" />
+    <Content Include="images\property\img974198b5644b4d689ac6f0f0fba5b483.jpeg" />
+    <Content Include="images\property\img97e210901dd1431a8ae5044102c868d6.jpeg" />
+    <Content Include="images\property\img98ad576271864725bd5c6d74b4517b47.jpeg" />
+    <Content Include="images\property\img98fb11a1534b4dcfa837fa1105915108.jpeg" />
+    <Content Include="images\property\img9923408a310746ae860c0b2995759c02.jpeg" />
+    <Content Include="images\property\img9a4c718ae1d04e93adfca4cc33ef6ed1.jpeg" />
+    <Content Include="images\property\img9b8178fa67f347f7a9bf83b2affd3b36.jpeg" />
+    <Content Include="images\property\img9dae6a900ef34132a14bb8eee360e0c6.jpeg" />
+    <Content Include="images\property\img9f59cb7492a849fd9d14d9aa856d66d3.jpeg" />
+    <Content Include="images\property\img9fca91e7ba434d5d9ea7f1f9371d18e4.jpeg" />
+    <Content Include="images\property\img9ff6cf18542f4dd6a1cc55e4cfe8b75a.jpeg" />
+    <Content Include="images\property\imga14cf0383cb241a4aa0e45428bfe74b6.jpeg" />
+    <Content Include="images\property\imga2013a6c83154c24b224296bde85b210.jpeg" />
+    <Content Include="images\property\imga30171edec564454af316f2531502dd6.jpeg" />
+    <Content Include="images\property\imga32324ec7dfa41ef858307f81f9e46ba.jpeg" />
+    <Content Include="images\property\imga3dec8a8ec22413fbfb71a14be0136d7.jpeg" />
+    <Content Include="images\property\imga3fa484979a441f98e0cdab9a6057c93.jpeg" />
+    <Content Include="images\property\imga57f6ae7fabc4af2a75aefa12386b74f.jpeg" />
+    <Content Include="images\property\imga894012b3d5845e9b9ad484ac7e3dcd3.jpeg" />
+    <Content Include="images\property\imga8b4bce2ee324e379919128d6f9bb7bf.jpeg" />
+    <Content Include="images\property\imgaa6ef43102bb4d66b0f5533036682f72.jpeg" />
+    <Content Include="images\property\imgaaf196afbc5b44f4aa134bc1b51a5d47.jpeg" />
+    <Content Include="images\property\imgab611df9b26f4553988bace1b9a93a60.jpeg" />
+    <Content Include="images\property\imgab6858194eb44912ab7952027420aa4e.jpeg" />
+    <Content Include="images\property\imgabd1e6a50535472186ac355cb0ff224b.jpeg" />
+    <Content Include="images\property\imgacdb26e586524abfafb1ccf707825b00.jpeg" />
+    <Content Include="images\property\imgad0b1c78564b4c02b678e9cdad9ba42f.jpeg" />
+    <Content Include="images\property\imgad16dc7f7a2a48168b3f7066cd702ddd.jpeg" />
+    <Content Include="images\property\imgad5a4442146c4588848ff77f6e6298e5.jpeg" />
+    <Content Include="images\property\imgae743b6ae27848fc9490c7b09b5433c8.jpeg" />
+    <Content Include="images\property\imgb239a49dfd60493baafc7fdcb189c513.jpeg" />
+    <Content Include="images\property\imgb28da6bb91444b488467cfb3f35fc1b0.jpeg" />
+    <Content Include="images\property\imgb2eb4894eebc4b0a8e5d5a80ec7f15bb.jpeg" />
+    <Content Include="images\property\imgb4307e4e77cd410990af74fc397bd533.jpeg" />
+    <Content Include="images\property\imgb46f3d31c4d04658b6e9ecf3a5d0c4ca.jpeg" />
+    <Content Include="images\property\imgb4fa4e2de8bd47a08911d1457e420398.jpeg" />
+    <Content Include="images\property\imgb6635f8d725147b5b1f77e57b9551852.jpeg" />
+    <Content Include="images\property\imgb7739feeb8484ed180f4ffe441a0cbe0.jpeg" />
+    <Content Include="images\property\imgb885026b1cd74a9591e0cab96ddc4a13.jpeg" />
+    <Content Include="images\property\imgb8b37160f66b4ed5ab51122793fd7d62.jpeg" />
+    <Content Include="images\property\imgbb86dc0fd10542a9acb5f8c77ca5a2f4.jpeg" />
+    <Content Include="images\property\imgbdc60048c9424d4e87e03d9994e602e3.jpeg" />
+    <Content Include="images\property\imgbe14789a5c3240f09ef3d5915339227c.jpeg" />
+    <Content Include="images\property\imgbf8c823152334d58a1584532182d835d.jpeg" />
+    <Content Include="images\property\imgc6b76b76daad47908e7e396da3a4c8b3.jpeg" />
+    <Content Include="images\property\imgcb2ca6baea504306a8d26210090ee94a.jpeg" />
+    <Content Include="images\property\imgcc8ab85e8193416a8edde5868c092bb4.jpeg" />
+    <Content Include="images\property\imgcc8e44a40fd04494b895a5e2faa32c81.jpeg" />
+    <Content Include="images\property\imgce330c4135c04942b127008c78174974.jpeg" />
+    <Content Include="images\property\imgcf0fdbe040654de4ac676c31dd79685a.jpeg" />
+    <Content Include="images\property\imgd1497198600740d3a2577d60a26722ed.jpeg" />
+    <Content Include="images\property\imgd5081a1b014941f38b9570ea9dd14eb8.jpeg" />
+    <Content Include="images\property\imgd65e8f4baa5e41ec814b00762a3d4ed8.jpeg" />
+    <Content Include="images\property\imgd70c2188f8f4464587f188064576e0c0.jpeg" />
+    <Content Include="images\property\imgd816bcd2a32140b98efe76da0fdfcede.jpeg" />
+    <Content Include="images\property\imgd87067ce14ad47fe87e71b44f18d524f.jpeg" />
+    <Content Include="images\property\imgdad337a5292f433e8e27884f82460d2b.jpeg" />
+    <Content Include="images\property\imgdc725374a92e411d971cb7fd28f70cae.jpeg" />
+    <Content Include="images\property\imgdcbf585c971546bd9e3fc35f47e2ab40.jpeg" />
+    <Content Include="images\property\imgdcf636a3d027460d8794d63031786f7c.jpeg" />
+    <Content Include="images\property\imgdd1e70ca12504ef0b914aed764feebf8.jpeg" />
+    <Content Include="images\property\imgde167bc9e3ba474c8efdcbe06d7690b4.jpeg" />
+    <Content Include="images\property\imgde9c6ee0b80d4810ae95301cedbce0ed.jpeg" />
+    <Content Include="images\property\imge1800bd30e074cd38fbfb9bfe8893c14.jpeg" />
+    <Content Include="images\property\imge2489ef070ca4ccd89ff74f7c41d341c.jpeg" />
+    <Content Include="images\property\imge78bf137cfaf4dffa6e2477fd9098f02.jpeg" />
+    <Content Include="images\property\imge83a9c19ee5c4af08c25f9c30c31efa9.jpeg" />
+    <Content Include="images\property\imge874384cf94b4f7d8cd5b1740e07c309.jpeg" />
+    <Content Include="images\property\imge8bf15fe86b542bfa69e76dc4ea6e45c.jpeg" />
+    <Content Include="images\property\imgea1853c17c634aff925732487f958104.jpeg" />
+    <Content Include="images\property\imgeb5a8a53a154409f9a4f88a448d87a01.jpeg" />
+    <Content Include="images\property\imgec80b930b4a14c2f93f13c15c59fd54b.jpeg" />
+    <Content Include="images\property\imged635b05c63140b3a6c3b472e4c32545.jpeg" />
+    <Content Include="images\property\imgee83387a42b5486bb95d6afa6e78dcb7.jpeg" />
+    <Content Include="images\property\imgf0cd450abb604292b9774b59bda6ea1c.jpeg" />
+    <Content Include="images\property\imgf1ae60674c4448f6b5d515d999f5382b.jpeg" />
+    <Content Include="images\property\imgf21830fa00584235adac59a0bd64d514.jpeg" />
+    <Content Include="images\property\imgf22e80af8cf4459891c8d51b6632f1e7.jpeg" />
+    <Content Include="images\property\imgf2647ed9717544dc84135ad9a515baa6.jpeg" />
+    <Content Include="images\property\imgf49e0ce178a2488882010b2d09573434.jpeg" />
+    <Content Include="images\property\imgf624789a8d1d486cad64b0702bc479fe.jpeg" />
+    <Content Include="images\property\imgf6d17c070e1c429bad5945ec62d8aab4.jpeg" />
+    <Content Include="images\property\imgf716b468c8114de99a5d361115fa7da0.jpeg" />
+    <Content Include="images\property\imgf77efc95c3da48e7961ea3cb6fe1b84a.jpeg" />
+    <Content Include="images\property\imgf846e577e43745c0873545bf903429df.jpeg" />
+    <Content Include="images\property\imgf9e99ba0c4414125b002d6456ad98b91.jpeg" />
+    <Content Include="images\property\imgfa37d7a51fc34c3db5a653f12c01be5a.jpeg" />
+    <Content Include="images\property\imgfa67b4f063c74212a70c25256676bcc1.jpeg" />
+    <Content Include="images\property\imgfba4b1e7c4ae499c90b69987b5f65082.jpeg" />
+    <Content Include="images\property\imgfbf656302daf4803beb76b8bb2d61bb5.jpeg" />
+    <Content Include="images\property\imgfd63cec4d1874149bb3c575bead484ef.jpeg" />
+    <Content Include="images\property\imgfe0c45b6abb241fb83a2f24f9d7e766f.jpeg" />
+    <Content Include="images\property\imgff662a216c67443da7efa9c725460599.jpeg" />
+    <Content Include="images\SaipaGroupLogo.png" />
+    <Content Include="images\user.png" />
+    <Content Include="Scripts\angular.min.js" />
+    <Content Include="Scripts\AngularController\CreateApplicantsFromReserves.js" />
+    <Content Include="Scripts\AngularController\NajiRefinement.js" />
+    <Content Include="Scripts\AngularController\UpdateRefinedApplicatnts.js" />
+    <Content Include="Scripts\AngularController\ComplaintsCustomer.js" />
+    <Content Include="Scripts\AngularController\CheckCompetitorPurchases.js" />
+    <Content Include="Scripts\AngularController\UploadJavaniApplicants.js" />
+    <Content Include="Scripts\AngularController\EnrollSaleplan.js" />
+    <Content Include="Scripts\AngularController\FileComplaits.js" />
+    <Content Include="Scripts\AngularController\HomeController.js" />
+    <Content Include="Scripts\AngularController\DealerCapacityController.js" />
+    <Content Include="Scripts\AngularController\LotteryWinnersController.js" />
+    <Content Include="Scripts\AngularController\ApplicantsNajiCheck.js" />
+    <Content Include="Scripts\AngularController\SaleControl.js" />
+    <Content Include="Scripts\AngularController\CreateApplicantEvocation.js" />
+    <Content Include="Scripts\AngularController\UpdatelotInfo.js" />
+    <Content Include="Scripts\AngularController\SalePlanController.js" />
+    <Content Include="Scripts\AngularController\TrackingComplaints.js" />
+    <Content Include="Scripts\AngularController\IRFavaRegisterEnrollmentApplicantsInfo.js" />
+    <Content Include="Scripts\AngularController\UpdateWinnersController.js" />
+    <Content Include="Scripts\AngularController\WinnerPaying.js" />
+    <Content Include="Scripts\AngularController\RefinementWinners.js" />
+    <Content Include="Scripts\AngularController\WinnersNationalIdController.js" />
+    <Content Include="Scripts\AngularController\WinnersSmsController.js" />
+    <Content Include="Scripts\app-style-switcher.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\chosen.jquery.min.js" />
+    <Content Include="Scripts\custom.js" />
+    <Content Include="Scripts\custom.min.js" />
+    <Content Include="Scripts\dirPagination.js" />
+    <Content Include="Scripts\dropzone\basic.css" />
+    <Content Include="Scripts\dropzone\basic.min.css" />
+    <Content Include="Scripts\dropzone\dropzone-amd-module.js" />
+    <Content Include="Scripts\dropzone\dropzone-amd-module.min.js" />
+    <Content Include="Scripts\dropzone\dropzone.css" />
+    <Content Include="Scripts\dropzone\dropzone.js" />
+    <Content Include="Scripts\dropzone\dropzone.min.css" />
+    <Content Include="Scripts\dropzone\dropzone.min.js" />
+    <Content Include="Scripts\dropzone\ng-dropzone.js" />
+    <Content Include="Scripts\feather.min.js" />
+    <Content Include="Scripts\jquery-confirm.min.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\jquery.toast.js" />
+    <Content Include="Scripts\multiselect.js" />
+    <Content Include="Scripts\ng-jalaali-flat-datepicker.min.js" />
+    <Content Include="Scripts\perfect-scrollbar.jquery.min.js" />
+    <Content Include="Scripts\persian-date.min.js" />
+    <Content Include="Scripts\persian-datepicker.min.js" />
+    <Content Include="Scripts\popper.min.js" />
+    <Content Include="Scripts\prerequisities.min.js" />
+    <Content Include="Scripts\pwt-date.js" />
+    <Content Include="Scripts\pwt-datepicker.js" />
+    <Content Include="Scripts\sidebarmenu.js" />
+    <Content Include="Scripts\sortable.min.js" />
+    <Content Include="Scripts\sparkline.js" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\SaleFormController.cs" />
+    <Compile Include="Controllers\SalePlanController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\ExcelExportHelper.cs" />
+    <Compile Include="Helper\ExcelReport.cs" />
+    <Compile Include="Helper\GoogleCaptchaHelper.cs" />
+    <Compile Include="Helper\InvalidGoogleCaptchaHelper.cs" />
+    <Compile Include="Helper\MultipleButtonAttribute.cs" />
+    <Compile Include="Helper\SiteSet.cs" />
+    <Compile Include="Helper\ValidateGoogleCaptchaAttribute.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="fonts\flaticon\Flaticon.woff" />
+    <Content Include="fonts\fontawesome\fa-brands-400.woff2" />
+    <Content Include="fonts\fontawesome\fa-regular-400.woff2" />
+    <Content Include="fonts\fontawesome\fa-solid-900.woff2" />
+    <Content Include="fonts\IRANSansWeb.woff2" />
+    <Content Include="fonts\simple-line-icons\Simple-Line-Icons.woff2" />
+    <Content Include="images\ico\manifest.json" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\fontawesome\fontawesome-webfont.woff2" />
+    <Content Include="fonts\fontawesome\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome\fontawesome-webfont.eot" />
+    <None Include="packages.config" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\_footer.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_LoginLayout.cshtml" />
+    <Content Include="Views\Shared\_mainmenu.cshtml" />
+    <Content Include="Views\Shared\_navbar.cshtml" />
+    <Content Include="Views\Shared\_sidebar.cshtml" />
+    <Content Include="Views\User\Login.cshtml" />
+    <Content Include="Views\SalePlan\DealersCapacity.cshtml" />
+    <Content Include="Views\SalePlan\Index.cshtml" />
+    <Content Include="Views\SalePlan\OutputCapacity.cshtml" />
+    <Content Include="Views\SalePlan\DealerCapacity.cshtml" />
+    <Content Include="Views\SalePlan\LotteryWinners.cshtml" />
+    <Content Include="Views\SalePlan\WinnersNationalId.cshtml" />
+    <Content Include="Views\SalePlan\UpdateSalePlanWinners.cshtml" />
+    <Content Include="Views\SalePlan\LotteryWinnerRegister.cshtml" />
+    <Content Include="Views\SalePlan\AllocateAndUpdateManual.cshtml" />
+    <Content Include="Views\SalePlan\ImportDealerExcel.cshtml" />
+    <Content Include="Views\SalePlan\UploadPayers.cshtml" />
+    <Content Include="Views\SalePlan\WinnerPaying.cshtml" />
+    <Content Include="Views\SalePlan\UploadSalePlan.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\SaleForm\EnrollSaleplan.cshtml" />
+    <Content Include="Views\SaleForm\GetComplaints.cshtml" />
+    <Content Include="Views\SaleForm\TrackingComplaints.cshtml" />
+    <Content Include="Views\SaleForm\FileComplaints.cshtml" />
+    <Content Include="Views\SaleForm\SaleControl.cshtml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <Content Include="Views\SalePlan\RefinementWinners.cshtml" />
+    <Content Include="Views\SalePlan\UpdateLotteryWinnerInformation.cshtml" />
+    <Content Include="Views\SalePlan\IranFavaRegisterEnrollmentApplicants.cshtml" />
+    <Content Include="Views\SalePlan\CheckNajiStatus.cshtml" />
+    <Content Include="Views\SalePlan\CreateApplicantEvocation.cshtml" />
+    <Content Include="Views\SalePlan\UploadJavaniApplicants.cshtml" />
+    <Content Include="Views\SalePlan\WinnersSendSms.cshtml" />
+    <Content Include="Views\SalePlan\CheckCompetitorPurchases.cshtml" />
+    <Content Include="Views\SalePlan\UpdateRefinedApplicatnts.cshtml" />
+    <Content Include="Views\SalePlan\NajiRefinement.cshtml" />
+    <Content Include="Views\SalePlan\CreateSalePlanDetail.cshtml" />
+    <Content Include="Views\SalePlan\NewSalePlanFromReserves.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SalePlan.Domain\SalePlan.Domain.csproj">
+      <Project>{B7770608-5124-43FA-A77F-139AA1B41E1F}</Project>
+      <Name>SalePlan.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SalePlan.Repository\SalePlan.Repository.csproj">
+      <Project>{544A15C5-B62B-473C-AA84-5B4B16733B6E}</Project>
+      <Name>SalePlan.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>37068</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:37068/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,146 @@
+﻿
+@{
+    ViewBag.Title = "فرم ثبت شکایت ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "ComplaintsCustomers" }))
+{
+
+    <div class="row" id="mainform" ng-controller="SaleFormController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کدملی  </label>
+                                        <input limit-to="10" ng-minlength="minlength" type="number" class="form-control" id="value-national" ng-model="comp.NationalID" allow-only-number required />
+                                        <p ng-show="ComplaintsCustomer.Nationalid.$invalid && !ComplaintsCustomer.Nationalid.$pristine" class="help-block text-danger">کدملی نامعتبر !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نام و نام خانوادگی  </label>
+                                        <input type="text" class="form-control" id="value" ng-model="comp.FullName" required />
+                                        <p ng-show="ComplaintsCustomer.FullName.$invalid && !ComplaintsCustomer.FullName.$pristine" class="help-block text-danger">نام وارد نشده است !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">موبایل  </label>
+                                        <input type="number" class="form-control" id="value" ng-model="comp.CellPhone" required allow-only-number limit-to="11" />
+                                        <p ng-show="ComplaintsCustomer.CellPhone.$invalid && !ComplaintsCustomer.CellPhone.$pristine" class="help-block text-danger">تلفن الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">تلفن  </label>
+                                        <input type="number" class="form-control" id="value" ng-model="comp.Tel" required allow-only-number limit-to="11" />
+                                        <p ng-show="ComplaintsCustomer.Tel.$invalid && !ComplaintsCustomer.Tel.$pristine" class="help-block text-danger">تلفن الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">استان </label>
+
+                                        <select class="form-control" ng-model="comp.ProvinceCode" ng-disabled="" ng-options="r.provinceCode as r.province for r in ProvincList" ng-change="GetCityCode()" required></select>
+                                        <p ng-show="ComplaintsCustomer.ProvinceCode.$invalid && !ComplaintsCustomer.ProvinceCode.$pristine" class="help-block text-danger">انتخاب استان الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شهر  </label>
+
+                                        <select class="form-control" ng-model="comp.CityCode" ng-disabled="" ng-options="r.cityCode as r.city for r in CityCodeList" required></select>
+                                        <p ng-show="ComplaintsCustomer.CityCode.$invalid && !ComplaintsCustomer.CityCode.$pristine" class="help-block text-danger">انتخاب شهر الزامی می باشد !</p>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label">آدرس</label>
+                                        <input type="text" class="form-control" id="value" ng-model="comp.FullAddress" required />
+                                        <p ng-show="ComplaintsCustomer.FullAddress.$invalid && !ComplaintsCustomer.FullAddress.$pristine" class="help-block text-danger">آدرس الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کیلومتر </label>
+                                        <input type="number" class="form-control" id="value" ng-model="comp.Kilometer" required />
+                                        <p ng-show="ComplaintsCustomer.Kilometer.$invalid && !ComplaintsCustomer.Kilometer.$pristine" class="help-block text-danger">کیلومتر الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">پلاک </label>
+                                        <input type="text" class="form-control" id="value" ng-model="comp.Plaque" required />
+                                        <p ng-show="ComplaintsCustomer.Plaque.$invalid && !ComplaintsCustomer.Plaque.$pristine" class="help-block text-danger">پلاک الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">شماره شاسی </label>
+                                        <input type="text" class="form-control" id="value" ng-model="comp.ChassisID" required allow-only-number limit-to="17" />
+                                        <p ng-show="ComplaintsCustomer.ChassisID.$invalid && !ComplaintsCustomer.ChassisID.$pristine" class="help-block text-danger">شاسی الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label">توضیحات</label>
+                                        <input type="text" class="form-control" id="value-end" ng-model="comp.Description" required />
+                                        <p ng-show="ComplaintsCustomer.Description.$invalid && !ComplaintsCustomer.Description.$pristine" class="help-block text-danger">توضیحات الزامی می باشد !</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>انتخاب فایل</label>
+                                            <input type="file" name="saleplan_file" id="saleplan_file" ng-model="comp.File" multiple />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="text-right">
+                            <button ng-disabled="ComplaintsCustomers.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="PostComplaintsCustomer()"><i class="fas fa-save"></i> ثبت شکایت</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/ComplaintsCustomer.js"></script>

@@ -1,0 +1,144 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank",@name="lotterywinner" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="SalePlanId" ng-change="GetSalePlanLimitationStatus()" name="SalePlanId" required>
+                                        <p ng-show="lotterywinner.SalePlanId.$invalid && !lotterywinner.SalePlanId.$pristine" class="help-block text-danger">طرح فروش الزامی می باشد !</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">عنوان شیت</label>
+                                        <input type="text" class="form-control" maxlength="31" placeholder="عنوان شیت ..." ng-model="SheetTitle" name="SheetTitle">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع برندگان</label>
+                                        <select ng-model="WinnerType" class="form-control" name="WinnerType" required>
+                                            <option value="1">برندگان اصلی</option>
+                                            <option value="2">برندگان اصلی crm</option>
+                                            <option value="3">برندگان رزرو</option>
+                                            <option value="4">برندگان رزرو crm</option>
+                                        </select>
+                                        <p ng-show="lotterywinner.WinnerType.$invalid && !lotterywinner.WinnerType.$pristine" class="help-block text-danger">نوع برندگان الزامی می باشد !</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row limitation-box" ng-show="SalePlanId>0">
+                                <div class="col-md-3">
+                                    <label class="control-label">کنترل خرید ایران خوردور/سایپا</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="buyLimitationControl==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="buyLimitationControl!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label">کنترل ناجی</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="najiCheck==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb'; ">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="najiCheck!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label">بروزرسانی اطلاعیه و ردیف اطلاعیه</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="ANNCUPDATED==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="ANNCUPDATED!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button ng-disabled="lotterywinner.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="data.GetLotteryWinners(newPageNumber)"><i class="fas fa-search"></i> جستجو</button>
+                                <button ng-disabled="lotterywinner.$invalid" type="submit" name="action:LotteryWinnersExcelReport" class="btn btn-primary pull-right btn-rounded">
+                                    <i class="fas fa-download"></i>
+                                    خروجی اکسل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">  لیست برندگان قرعه کشی</h4>
+                    <h6 class="card-subtitle"></h6>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th colspan="9">
+                                    تعداد <label>{{data.LotteryWinners.length}}</label> رکورد یافت شد .
+                                </th>
+                            </tr>
+                        </thead>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th class="text-center" scope="col" >شماره ردیف قرعه کشی</th>
+                                <th class="text-center" scope="col" >کد ملی</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">نام</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">نام خانوادگی</th>
+                                <th class="text-center" ng-show="WinnerType==2 || WinnerType==4" scope="col">خودرو</th>
+                                <th class="text-center" ng-show="WinnerType==3" scope="col">موبایل</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr dir-paginate="win in data.LotteryWinners|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.LotteryWinners.length >0">
+                                <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                                <td class="text-center">{{win.SRL}}</td>
+                                <td class="text-center">{{win.NATIONAL_ID}}</td>
+                                
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.firstname}}</td>
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.lastname}}</td>
+                                <td ng-show="WinnerType==2 || WinnerType==4" class="text-center">{{win.car}}</td>
+                                <td ng-show="WinnerType==3" class="text-center">{{win.mobileno}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="13" ng-show="LotteryWinners.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                            </tr>
+                        </tbody>
+                        @*<tfoot>
+                                <tr>
+                                    <td align="center" colspan="13">
+                                        <dir-pagination-controls max-size="8"
+                                                                 direction-links="true"
+                                                                 boundary-links="true"
+                                                                 on-page-change="data.GetDealerCapacity(newPageNumber)">
+                                        </dir-pagination-controls>
+                                    </td>
+                                </tr>
+                            </tfoot>*@
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/LotteryWinnersController.js"></script>

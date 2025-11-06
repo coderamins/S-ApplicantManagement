@@ -1,0 +1,161 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("DealerCapacityExcelReport", "SalePlan", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", name = "dealercapacity" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-change="SetSheetName()" ng-model="SalePlanId" name="SalePlanId">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">عنوان شیت</label>
+                                        <input type="text" class="form-control" maxlength="31" placeholder="عنوان شیت ..." ng-model="SheetTitle" name="SheetTitle">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:10px;">
+                                <div class="col-md-4 ">
+                                    <label class="control-label">ادغام با طرح های</label>
+                                    <select class="form-control chosen-select" data-placeholder="انتخاب شماره طرح ها جهت ادغام با طرح های قبلی " ng-model="mergedSalePlans" name="mergedSalePlans" multiple
+                                            ng-options="r.saleplan_id as r.saleplan_id for r in data.SalePlans"
+                                            >
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row limitation-box" ng-show="SalePlanId>0">
+                                <div class="col-md-3">
+                                    <label class="control-label">کنترل خرید ایران خوردور/سایپا</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="buyLimitationControl==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="buyLimitationControl!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label">کنترل ناجی</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="najiCheck==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb'; ">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="najiCheck!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label">بروزرسانی اطلاعیه و ردیف اطلاعیه</label>
+                                    <div class="form-group">
+                                        <span class="fas fa-check alert-success" ng-show="ANNCUPDATED==1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی شده</span></span>
+                                        <span class="fas fa-warning alert-warning" ng-show="ANNCUPDATED!=1"> <span style="margin-right:3px; font-family: 'IRANSansWeb';">بررسی نشده</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">نوع ظرفیت</label>
+                                        <select class="form-control" ng-model="CapacityType" name="CapacityType">
+                                            <option value=""></option>
+                                            <option value="0">ظرفیت اصلی</option>
+                                            <option value="1">ظرفیت رزرو</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">درصد ظرفیت</label>
+                                        <input type="text" class="form-control" placeholder="درصد ظرفیت ..." ng-model="CapacityPercent" name="CapacityPercent">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button type="button" class="btn btn-success btn-rounded" ng-click="data.GetDealerCapacityList(newPageNumber)"><i class="fas fa-search"></i> جستجو</button>
+                                <button type="submit" name="action:DealerCapacityExcelReport" class="btn btn-primary pull-right btn-rounded">
+                                    <i class="fas fa-download"></i>
+                                    خروجی اکسل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">  ظرفیت نمایندگی</h4>
+                    <h6 class="card-subtitle"></h6>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th colspan="9">
+                                    تعداد <label>{{data.DealerCapacityList.length}}</label> رکورد یافت شد .
+                                </th>
+                            </tr>
+                        </thead>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">کد استان</th>
+                                <th scope="col">شماره اطلاعیه</th>
+                                <th scope="col">ردیف اطلاعیه</th>
+                                <th scope="col">خودرو</th>
+                                <th scope="col">تعداد منتخبین استان</th>
+                                @*<th scope="col">کد استان</th>*@
+                                <th scope="col">تعداد نمایندگی های استان</th>
+                                <th scope="col">کد نمایندگی</th>
+                                <th scope="col">ظرفیت جدید</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr dir-paginate="cap in data.DealerCapacityList|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.DealerCapacityList.length >0">
+                                <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                                <td class="text-center">{{cap.province_id}}</td>
+                                <td class="text-center">{{cap.annc_row}}</td>
+                                <td class="text-center">{{cap.annc_car_row}}</td>
+                                <td class="text-center">{{cap.car_row}}</td>
+                                <td class="text-center">{{cap.cntc}}</td>
+                                @*<td class="text-center">{{cap.prvn_no}}</td>*@
+                                <td class="text-center">{{cap.cntd}}</td>
+                                <td class="text-center">{{cap.dlr_no}}</td>
+                                <td class="text-center">{{cap.rqty}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="13" ng-show="DealerCapacityList.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                            </tr>
+                        </tbody>
+                        @*<tfoot>
+                                <tr>
+                                    <td align="center" colspan="13">
+                                        <dir-pagination-controls max-size="8"
+                                                                 direction-links="true"
+                                                                 boundary-links="true"
+                                                                 on-page-change="data.GetDealerCapacity(newPageNumber)">
+                                        </dir-pagination-controls>
+                                    </td>
+                                </tr>
+                            </tfoot>*@
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/AngularController/DealerCapacityController.js"></script>
+
+

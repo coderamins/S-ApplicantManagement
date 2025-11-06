@@ -1,0 +1,136 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "updateWinners" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title"></h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">کد طرح فروش</label>
+                                        <input type="text" class="form-control" placeholder="کد طرح فروش ..." ng-model="SalePlanId" name="SalePlanId" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">درصد رزرو</label>
+                                        <input type="text" class="form-control" placeholder="درصدرزرو ..." ng-model="RezervCapBase" name="RezervCapBase" allow-only-number maxlength="3" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button ng-disabled="updateWinners.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="UpdateWinnersByAnncCarRow()">
+                                    <i class="fas fa-refresh"></i> بروزآوری اطلاعیه و ردیف اطلاعیه
+                                </button>
+
+                                <button ng-disabled="updateWinners.$invalid" type="button" class="btn btn-success btn-rounded" ng-click="FinalUpdateWinnersToPayment()">
+                                    <i class="fas fa-refresh"></i> بروزآوری اطلاعات جهت معرفی به پرداخت جدید
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr />
+        <div class="container">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">فیلتر جستجو</h4>
+                        <div action="#">
+                            <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <div class="text-right">
+                                    <button type="button" class="btn btn-success btn-rounded" ng-click="data.GetSalePlanStatistics()"><i class="fas fa-search"></i> جستجو</button>
+                                    @*<button type="submit" name="action:ProductExcelReport" class="btn btn-primary pull-right btn-rounded">
+                                            <i class="fas fa-download"></i>
+                                            خروجی اکسل
+                                        </button>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">لیست برندگان به تفکیک شماره اطلاعیه و ردیف اطلاعیه و خودرو</h4>
+                        <h6 class="card-subtitle"></h6>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" scope="col">#</th>
+                                    <th class="text-center" scope="col">شماره اطلاعیه</th>
+                                    <th class="text-center" scope="col">ردیف اطلاعیه</th>
+                                    <th class="text-center" scope="col">خودرو</th>
+                                    <th class="text-center" scope="col">ظرفیت اصلی</th>
+                                    <th class="text-center" scope="col"> ظرفیت رزرو</th>
+                                    <th class="text-center" scope="col"> غیر فعال</th>
+                                    <th class="text-center" scope="col"> متفرقه</th>
+                                    <th class="text-center" scope="col" style="width:120px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr dir-paginate="prop in data.SalePlanWinners|itemsPerPage:data.itemsPerPage" total-items="data.total_count" ng-show="data.SalePlanWinners.length >0">
+                                    <th scope="row">{{ (data.pageno - 1) * data.itemsPerPage + $index +1 }}</th>
+                                    <td class="text-center">{{prop.annc_row}}</td>
+                                    <td class="text-center">{{prop.annc_car_row}}</td>
+                                    <td class="text-center">{{prop.car_row}}</td>
+                                    <td class="text-center"><span class="bg-success"> {{prop.main_capacity | number : fractionSize}} </span></td>
+                                    <td class="text-center"><span class="bg-info">{{prop.reserve_capacity | number : fractionSize}}</span></td>
+                                    <td class="text-center"><span class="bg-danger">{{prop.disabled_cap | number : fractionSize}}</span></td>
+                                    <td class="text-center"><span class="bg-danger">{{prop.otherCnt | number : fractionSize}}</span></td>
+                                    <td class="text-center"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="13" ng-show="data.SalePlanWinners.length <=0" class="text-center"><label style="margin-right:auto;" class="text-danger">رکوردی یافت نشد</label></td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background:#eeeeee;" ng-show="data.SalePlanWinners.length >0">
+                                <tr>
+                                    <td class="text-center text-bold" colspan="4"> مجموع</td>
+                                    <td class="text-center text-bold">{{sum_main_capacity | number : fractionSize}}</td>
+                                    <td class="text-center text-bold">{{sum_reserve_capacity | number : fractionSize}}</td>
+                                    <td class="text-center text-bold">{{sum_disabled_cap | number : fractionSize}}</td>
+                                    <td class="text-center text-bold">{{sum_other | number : fractionSize}}</td>
+                                    <td class="text-center text-bold"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center text-bold" colspan="4"> جمع کل</td>
+                                    <td class="text-center text-bold" colspan="2" style="font-size:20px;"><span class="bg-success">{{sum_all | number : fractionSize}}</span></td>
+                                    <td class="text-center text-bold"></td>
+                                    <td class="text-center text-bold"></td>
+                                    <td class="text-center text-bold"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+
+<script src="~/Scripts/AngularController/UpdateWinnersController.js"></script>

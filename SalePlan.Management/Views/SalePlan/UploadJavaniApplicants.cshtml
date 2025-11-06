@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "بارگذاری لیست جوانی و ایجاد طرح جدید";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("", "", FormMethod.Post, htmlAttributes: new { @enctype = "multipart/form-data", @class = "form-horizontal", @traget = "_blank", @name = "exportdealercapExcel" }))
+{
+    <div class="row" ng-controller="saleplanController as data">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">فیلتر جستجو</h4>
+                    <div action="#">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>انتخاب فایل</label>
+                                        <input type="file" name="fileinput" id="fileinput" required />
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>انتخاب فایل تایید شده</label>
+                                        <input type="file" name="confirmed_fileinput" id="confirmed_fileinput" required />
+                                    </div>
+                                </div>
+                            </div>*@
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>شماره شیت</label>
+                                        <input type="text" class="form-control" ng-model="SheetNo" name="SheetNo" value="0" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>شماره طرح</label>
+                                        <input type="text" disabled style="text-align: center; font-size: 18px; font-weight: bold; color: #1c7e03;"
+                                               placeholder="بعد از بارگذاری ایجاد می شود" class="form-control" ng-model="CreatedSalePlanId" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="text-right">
+                                <button type="button" ng-disabled="exportdealercapExcel.$invalid" class="btn btn-success btn-rounded" ng-click="UploadJavaniApplicantsExcel()">
+                                    <i class="fas fa-search"></i> بارگذاری فایل
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/AngularController/UploadJavaniApplicants.js"></script>
+
+
+
+
+
